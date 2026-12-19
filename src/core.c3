@@ -29,9 +29,10 @@ fn double Timer.getDelta(Timer* s)
 }
 
 
-/* * * * * *
- * Sprites *
- * * * * * */
+/* * * * * * * * * * *
+ * Animated Sprites  *
+ * * * * * * * * * * */
+
 enum AnimationType
 {
     REPEATING,
@@ -40,9 +41,10 @@ enum AnimationType
 
 struct AnimationIndex
 {
-    int first, last, cur;
+    int first, last, current;
+    int framesPerRow;
     float speed, durationleft;
-    Texture2D atlas;
+    Vector2 realFrameSize; // in pixels. Example: 16 * 16
     AnimationType type;
 }
 
@@ -50,11 +52,68 @@ struct AnimatedSprite
 {
     float rotation;
     Vector2 pos;
-    Vector2 speed;
     Vector2 scale;
     Vector2 flip;
-    AnimationIndex atlas;
-    Texture2D source;
+    AnimationIndex anim;
+    Texture2D texture;
+}
+
+
+fn void AnimatedSprite.update(AnimatedSprite* s)
+{
+    s.anim.durationleft -= rl::getFrameTime();
+
+    if (s.anim.durationleft <= 0)
+    {
+        s.anim.durationleft = s.anim.speed;
+        s.anim.current++;
+
+        if (s.anim.current > s.anim.last)
+        {
+            switch (s.anim.type)
+            {
+                case AnimationType.REPEATING:
+                    s.anim.current = s.anim.first;
+                    break;
+                case AnimationType.ONESHOT:
+                    s.anim.current = s.anim.last;
+                    break;
+            }
+            // repeating
+        }
+    }
+}
+
+fn Rectangle AnimatedSprite.getFrame(AnimatedSprite* s)
+{
+    int x = (int)(s.anim.current % (float)s.anim.framesPerRow
+        * s.anim.realFrameSize.x);
+    int y = (int)(s.anim.current / (float)s.anim.framesPerRow
+        * s.anim.realFrameSize.y);
+
+    return (Rectangle){
+        (float)x, (float)y, s.flip.x * s.anim.realFrameSize.x,
+        s.flip.y * s.anim.realFrameSize.y
+    };
+}
+
+fn void AnimatedSprite.draw(AnimatedSprite* s)
+{
+    rl::drawTexturePro(
+        s.texture,
+        s.getFrame(), // source
+        (Rectangle){
+            s.pos.x,
+            s.pos.y, // destination
+            s.anim.realFrameSize.x * s.scale.x,
+            s.anim.realFrameSize.y * s.scale.y
+        },
+        (Vector2){
+            0, 0
+        }, // sprite anchor position (0,0 = top left) for drawing other pixels
+        s.rotation,
+        rl::Hue.WHITE
+    );
 }
 
 
@@ -81,7 +140,6 @@ fn void Text.print(Text* s, char* text = "", char* name = "")
     // optional name
     if (!*name) return;
     s.name = name;
-
     rl::drawTextEx(
         s.font,
         s.name,
@@ -140,3 +198,40 @@ fn void close()
     rl::closeWindow();
     running = false;
 }
+
+
+/* * * * * * * * * * * * *
+ * Default Struct Values *
+ * * * * * * * * * * * * */
+
+const AnimationIndex DEFAULT_ANIM = {
+    .first = 0,
+    .last = 0,
+    .current = 0,
+    .speed = 0.2,
+    .durationleft = 0.2,
+    .type = AnimationType.REPEATING,
+    .realFrameSize = { 16, 16 },
+    .framesPerRow = 1,
+};
+
+const AnimatedSprite DEFAULT_ANIMATED_SPRITE = {
+    .rotation = 0.0f,
+    .pos = (Vector2){ 0, 0 },
+    .scale = (Vector2){ 1.0f, 1.0f },
+    .flip = (Vector2){ 1, 1 },
+    .anim = DEFAULT_ANIM
+    // You should load the texture
+};
+
+
+const Text DEFAULT_TEXT = {
+    .size = 48,
+    .pos = (Vector2){ 40, 40 },
+    .hue = rl::Hue.WHITE,
+    .nameHue = rl::Hue.GOLD,
+    // you set these:
+    //.name,
+    //.text,
+    //.font,
+};
