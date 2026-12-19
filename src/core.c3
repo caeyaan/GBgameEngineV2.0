@@ -100,6 +100,8 @@ fn Rectangle AnimatedSprite.getFrame(AnimatedSprite* s)
 
 fn void AnimatedSprite.draw(AnimatedSprite* s)
 {
+    s.update();
+
     rl::drawTexturePro(
         s.texture,
         s.getFrame(), // source

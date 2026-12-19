@@ -29,9 +29,17 @@ fn void main()
     bob.texture = rl::loadTexture("assets/Bob.png");
     defer rl::unloadTexture(bob.texture);
 
+    Timer bobFlipTimer;
+    bobFlipTimer.start(2.56);
+
     while (gb::running)
     {
-        bob.update();
+        if (bobFlipTimer.isOver())
+        {
+            bob.flip.x *= -1;
+            bobFlipTimer.start(0.2);
+        }
+
         gb::draw();
         {
             bob.draw();
