@@ -17,13 +17,13 @@ fn void main()
     AnimatedSprite bob = gb::DEFAULT_ANIMATED_SPRITE;
     bob.anim = {
         .first = 1,
-        .last = 3,
-        .current = 3,
-        //.speed = 0.2,
-        //.durationleft = 0.2,
-        //.type = AnimationType.REPEATING,
+        .last = 4,
+        .current = 0,
+        .speed = 0.2,
+        .durationleft = 0.2,
+        .type = AnimationType.REPEATING,
         .realFrameSize = { 16, 32 },
-        .framesPerRow = 4,
+        .framesPerRow = 5,
     };
     bob.scale = { 16, 16 };
     bob.texture = rl::loadTexture("assets/Bob.png");
@@ -31,6 +31,7 @@ fn void main()
 
     while (gb::running)
     {
+        bob.update();
         gb::draw();
         {
             bob.draw();
