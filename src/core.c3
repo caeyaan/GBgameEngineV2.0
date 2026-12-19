@@ -25,7 +25,7 @@ fn bool Timer.isOver(Timer* s)
 
 fn double Timer.getDelta(Timer* s)
 {
-    return (rl::getTime() - s.lifetime);
+    return (rl::getTime() - s.beginTime);
 }
 
 
