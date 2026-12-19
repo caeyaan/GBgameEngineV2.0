@@ -3,8 +3,8 @@ import rl;
 
 fn void main()
 {
+    gb::window = { .width = 400, .height = 550 };
     gb::init("GB Game Engine v2.0 shocase");
-    rl::toggleFullscreen();
 
     Text dialog = {
         .size = 48,

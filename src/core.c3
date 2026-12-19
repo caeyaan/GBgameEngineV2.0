@@ -206,6 +206,7 @@ fn void init(char* name)
 {
     rl::initWindow(window.width, window.height, name);
     rl::initAudioDevice();
+
     // default choices are made to avoid beginner headaches
     rl::setExitKey(rl::Key.KEY_NULL);
     rl::setTargetFPS(60);
