@@ -118,6 +118,24 @@ fn void AnimatedSprite.draw(AnimatedSprite* s)
 }
 
 
+/* * * * * *
+ * Hitbox  *
+ * * * * * */
+
+alias Hitbox = Rectangle;
+
+fn bool Hitbox.isTouching(Hitbox s, Hitbox, Hitbox otherHitbox)
+{
+    return rl::checkCollisionRecs(s, otherHitbox);
+}
+
+struct SimpleSprite
+{
+    Hitbox hitbox;
+    AnimatedSprite visual;
+}
+
+
 /* * * * * * * *
  * Text Engine *
  * * * * * * * */
