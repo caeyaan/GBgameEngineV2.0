@@ -15,11 +15,17 @@ fn void main()
     };
     defer rl::unloadFont(dialog.font);
     AnimatedSprite bob = gb::DEFAULT_ANIMATED_SPRITE;
-    bob.anim.realFrameSize = { 16, 32 };
-    bob.anim.framesPerRow = 4;
-    bob.scale = { 100, 100 };
-    bob.pos = { 400, -180 };
-    bob.flip.x = -1;
+    bob.anim = {
+        .first = 1,
+        .last = 3,
+        .current = 3,
+        //.speed = 0.2,
+        //.durationleft = 0.2,
+        //.type = AnimationType.REPEATING,
+        .realFrameSize = { 16, 32 },
+        .framesPerRow = 4,
+    };
+    bob.scale = { 16, 16 };
     bob.texture = rl::loadTexture("assets/Bob.png");
     defer rl::unloadTexture(bob.texture);
 

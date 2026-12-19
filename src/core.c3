@@ -86,10 +86,10 @@ fn void AnimatedSprite.update(AnimatedSprite* s)
 
 fn Rectangle AnimatedSprite.getFrame(AnimatedSprite* s)
 {
-    int x = (int)(s.anim.current % (float)s.anim.framesPerRow
-        * s.anim.realFrameSize.x);
-    int y = (int)(s.anim.current / (float)s.anim.framesPerRow
-        * s.anim.realFrameSize.y);
+    int x = (int)s.anim.current % s.anim.framesPerRow
+        * (int)s.anim.realFrameSize.x;
+    int y = (int)s.anim.current / s.anim.framesPerRow
+        * (int)s.anim.realFrameSize.y;
 
     return (Rectangle){
         (float)x, (float)y, s.flip.x * s.anim.realFrameSize.x,
