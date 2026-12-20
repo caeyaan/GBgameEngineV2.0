@@ -66,6 +66,8 @@ sudo pacman -S --needed raylib c3c
 > For other operating systems, read and follow the installation guides: [Raylib](https://github.com/raysan5/raylib#installing-and-building-raylib-on-multiple-platforms) and [c3c](https://c3-lang.org/getting-started/prebuilt-binaries/).
 > Raylib also has a simple [installer](https://raysan5.itch.io/raylib/purchase?popup=1) for Windows.
 
+If you want to use the same Raylib C3 bindings as I do, [here's the repo](https://github.com/caeyaan/raylib-c3).
+
 
 ## About the name choice
 

@@ -14,6 +14,7 @@ fn void main()
         .font = rl::loadFont("assets/GB font 2.1.ttf"),
     };
     defer rl::unloadFont(dialog.font);
+
     AnimatedSprite bob = gb::DEFAULT_ANIMATED_SPRITE;
     bob.anim = {
         .first = 1,
