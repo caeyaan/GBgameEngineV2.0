@@ -5,8 +5,8 @@ Just the builtin Raylib Vector2 type, with a single new method.
 ## Properties
 
 ```C3
-float       x;      // x
-float       y;      // y
+float       .x;     // x
+float       .y;     // y
 ```
 
 ## Methods
@@ -15,7 +15,7 @@ float       y;      // y
 Vector2     addVec2(Vector2 a, Vector2 b);      // compute a + b
 ```
 
-## Example
+## Usage example
 
 ```C3
 Vector2 a = { 1, 2 };

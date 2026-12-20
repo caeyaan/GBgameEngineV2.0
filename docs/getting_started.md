@@ -15,8 +15,6 @@ src/
 
 Then in your code:
 ```C3
-module Something;
-
 import gb; // core
 import rl; // raylib bindings
 import tiles;

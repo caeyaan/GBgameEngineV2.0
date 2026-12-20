@@ -5,22 +5,50 @@
 ## Properties
 
 ```C3
-bool        running;        // Optional bool, updated 
-float       y;              // y
+int         .width;
+int         .height;
 ```
 
 ## Methods
 
+None.
+
+----------
+
+### Window related globals
+
 ```C3
-Vector2     addVec2(Vector2 a, Vector2 b);      // compute a + b
+bool        running;        // Track whether window should close or not.
+Window      window;         // The program's window.
 ```
 
-## Example
+### Window related optional functions
 
 ```C3
-Vector2 a = { 1, 2 };
-Vector2 b = { 3, 4 };
-Vector2 sum = addVec2(a, b); // { 4, 6 }
+void        init(char* name);       // initialize window and some services
+void        close();                // close everything initialized by `init()`
+void        draw();                 // begin drawing mode and clear background
+void        endDraw();              // end drawing and update `running`
+```
+
+----------
+
+## Usage example
+
+```C3
+fn void main()
+{
+    gb::window = { .width = 800, .height = 600 };
+    gb::init("Game");
+    while (gb::running)
+    {
+        // update stuff
+        gb::draw();
+            // draw stuff
+        gb::endDraw();
+    }
+    gb::close();
+}
 ```
 
 [(Go back to index)](index.md)
