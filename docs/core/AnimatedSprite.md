@@ -6,14 +6,14 @@ It is otherwise used within the **Sprite** type.
 ## Properties
 
 ```C3
-float rotationOffset;       // Rotation offset from its (optional) "parent" Sprite's rotation; updated in Sprite.updateProperties()
-float rotation;             // Real AnimatedSprite's rotation
-Vector2 positionOffset;     // Position offset from its (optional) "parent" Sprite's position; updated in Sprite.updateProperties()
-Vector2 position;           // Real AnimatedSprite's position
-Vector2 scale;              // Texture scale (real size is 1.0f)
-Vector2 flip;               // Horizontal and vertical texture flip
-AnimationIndex anim;        // The AnimatedSprite's AnimationIndex
-Texture2D texture;          // Spritesheet source
+float           rotationOffset;     // Rotation offset from its (optional) "parent" Sprite's rotation; updated in Sprite.updateProperties()
+float           rotation;           // Real AnimatedSprite's rotation
+Vector2         positionOffset;     // Position offset from its (optional) "parent" Sprite's position; updated in Sprite.updateProperties()
+Vector2         position;           // Real AnimatedSprite's position
+Vector2         scale;              // Texture scale (real size is 1.0f)
+Vector2         flip;               // Horizontal and vertical texture flip
+AnimationIndex  anim;               // The AnimatedSprite's AnimationIndex
+Texture2D       texture;            // Spritesheet source
 ```
 
 ## Methods
