@@ -137,8 +137,7 @@ struct Hitbox
     float rotationOffset;
     float rotation;
     Vector2 positionOffset;
-    Vector2 position;
-    Rectangle shape;
+    Rectangle shape; // Hitbox position is this Rectangle's x and y
 }
 
 fn bool Hitbox.isTouching(Hitbox s, Hitbox, Hitbox otherHitbox)
@@ -159,7 +158,10 @@ fn void Sprite.updateProperties(Sprite* s)
 {
     s.hitbox = {
         .rotation = s.rotation + s.hitbox.rotationOffset,
-        .position = addVec2(s.position, s.hitbox.positionOffset),
+        .shape = (Rectangle){
+            .x = s.position.x + s.hitbox.positionOffset.x,
+            .y = s.position.y + s.hitbox.positionOffset.y,
+        },
     };
     s.visual = {
         .rotation = s.rotation + s.visual.rotationOffset,
@@ -268,12 +270,28 @@ const AnimationIndex DEFAULT_ANIM = {
 };
 
 const AnimatedSprite DEFAULT_ANIMATED_SPRITE = {
+    .rotationOffset = 0.0f,
     .rotation = 0.0f,
+    .positionOffset = (Vector2){ 0, 0 },
     .position = (Vector2){ 0, 0 },
     .scale = (Vector2){ 1.0f, 1.0f },
     .flip = (Vector2){ 1, 1 },
     .anim = DEFAULT_ANIM
     // You should load the texture
+};
+
+const Hitbox DEFAULT_HITBOX = {
+    .rotationOffset = 0.0f,
+    .rotation = 0.0f,
+    .positionOffset = (Vector2){ 0, 0 },
+    .shape = (Rectangle){ 0, 0, 40, 40 },
+};
+
+const Sprite DEFAULT_SPRITE = {
+    .rotation = 0.0f,
+    .position = (Vector2){ 0, 0 },
+    .hitbox = DEFAULT_HITBOX,
+    .visual = DEFAULT_ANIMATED_SPRITE,
 };
 
 

@@ -20,7 +20,10 @@ fn void TilesSprite.updateProperties(TilesSprite* s)
 
     s.hitbox = {
         .rotation = s.rotation + s.hitbox.rotationOffset,
-        .position = gb::addVec2(s.position, s.hitbox.positionOffset),
+        .shape = (Rectangle){
+            .x = s.position.x + s.hitbox.positionOffset.x,
+            .y = s.position.y + s.hitbox.positionOffset.y,
+        },
     };
     s.visual = {
         .rotation = s.rotation + s.visual.rotationOffset,
