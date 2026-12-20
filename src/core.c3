@@ -227,6 +227,7 @@ fn void draw()
     rl::beginDrawing();
     rl::clearBackground(rl::getColor(0x1F1F1FFF));
 }
+
 fn void endDraw()
 {
     rl::endDrawing();

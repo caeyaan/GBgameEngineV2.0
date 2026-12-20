@@ -1,8 +1,7 @@
 # Getting Started
 
-* [See all the types](types/index.md)
-* [See all the examples](examples/index.md)
-* [See the architexture](architexture.md)
+* [See all the core types](core/index.md)
+* [See all the tiles types](tiles/index.md)
 
 ## Brief Installation guide
 
