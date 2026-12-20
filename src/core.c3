@@ -2,6 +2,9 @@ module gb;
 import rl;
 import std::io;
 
+// NOTE: The `core` is currently finished;
+// I'll see in the future if I'll implement `look at` funcionality
+
 
 /* * * * * * * * * * *
  * Simple Utilities  *
