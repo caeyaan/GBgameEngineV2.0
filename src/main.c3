@@ -8,7 +8,7 @@ fn void main()
 
     Text dialog = {
         .size = 48,
-        .pos = (Vector2){ 40, 256 },
+        .position = (Vector2){ 40, 256 },
         .hue = rl::Hue.WHITE,
         .nameHue = rl::Hue.GOLD,
         .font = rl::loadFont("assets/GB font 2.1.ttf"),

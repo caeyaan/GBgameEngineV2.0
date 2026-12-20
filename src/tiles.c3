@@ -4,10 +4,26 @@ import rl;
 
 // This module will be, in the future, for tiles and sprites that interact with tiles.
 
-struct Sprite
+struct TilesSprite
 {
-    int health;
-    char* name;
+    float rotation;
+    Vector2 position;
+    Vector2 speed; // not in Sprite
     Hitbox hitbox;
     AnimatedSprite visual;
+}
+
+
+fn void TilesSprite.updateProperties(TilesSprite* s)
+{
+    s.position = gb::addVec2(s.position, s.speed);
+
+    s.hitbox = {
+        .rotation = s.rotation + s.hitbox.rotationOffset,
+        .position = gb::addVec2(s.position, s.hitbox.positionOffset),
+    };
+    s.visual = {
+        .rotation = s.rotation + s.visual.rotationOffset,
+        .position = gb::addVec2(s.position, s.visual.positionOffset),
+    };
 }

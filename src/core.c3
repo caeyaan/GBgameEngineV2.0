@@ -7,6 +7,12 @@ import std::io;
  * Simple Utilities  *
  * * * * * * * * * * */
 
+fn Vector2 addVec2(Vector2 a, Vector2 b)
+{
+    return { a.x + b.x, b.x + b.y };
+}
+
+
 struct Timer
 {
     double beginTime;
@@ -51,8 +57,10 @@ struct AnimationIndex
 
 struct AnimatedSprite
 {
+    float rotationOffset;
     float rotation;
-    Vector2 pos;
+    Vector2 positionOffset;
+    Vector2 position;
     Vector2 scale;
     Vector2 flip;
     AnimationIndex anim;
@@ -106,8 +114,8 @@ fn void AnimatedSprite.draw(AnimatedSprite* s)
         s.texture,
         s.getFrame(), // source
         (Rectangle){
-            s.pos.x,
-            s.pos.y, // destination
+            s.position.x,
+            s.position.y, // destination
             s.anim.realFrameSize.x * s.scale.x,
             s.anim.realFrameSize.y * s.scale.y
         },
@@ -124,17 +132,39 @@ fn void AnimatedSprite.draw(AnimatedSprite* s)
  * Hitbox  *
  * * * * * */
 
-alias Hitbox = Rectangle;
+struct Hitbox
+{
+    float rotationOffset;
+    float rotation;
+    Vector2 positionOffset;
+    Vector2 position;
+    Rectangle shape;
+}
 
 fn bool Hitbox.isTouching(Hitbox s, Hitbox, Hitbox otherHitbox)
 {
-    return rl::checkCollisionRecs(s, otherHitbox);
+    return rl::checkCollisionRecs(s.shape, otherHitbox.shape);
 }
 
-struct SimpleSprite
+struct Sprite
 {
+    float rotation;
+    Vector2 position;
     Hitbox hitbox;
     AnimatedSprite visual;
+}
+
+
+fn void Sprite.updateProperties(Sprite* s)
+{
+    s.hitbox = {
+        .rotation = s.rotation + s.hitbox.rotationOffset,
+        .position = addVec2(s.position, s.hitbox.positionOffset),
+    };
+    s.visual = {
+        .rotation = s.rotation + s.visual.rotationOffset,
+        .position = addVec2(s.position, s.visual.positionOffset),
+    };
 }
 
 
@@ -145,7 +175,7 @@ struct SimpleSprite
 struct Text
 {
     int size;
-    Vector2 pos;
+    Vector2 position;
     Color hue;
     Color nameHue;
     char* name;
@@ -156,7 +186,7 @@ struct Text
 fn void Text.print(Text* s, char* text = "", char* name = "")
 {
     if (*text) s.text = text;
-    rl::drawTextEx(s.font, s.text, s.pos, s.size, 0, s.hue);
+    rl::drawTextEx(s.font, s.text, s.position, s.size, 0, s.hue);
 
     // optional name
     if (!*name) return;
@@ -165,8 +195,8 @@ fn void Text.print(Text* s, char* text = "", char* name = "")
         s.font,
         s.name,
         (Vector2){
-            s.pos.x,
-            s.pos.y - 1.5f * s.size,
+            s.position.x,
+            s.position.y - 1.5f * s.size,
         },
         1.5f * s.size,
         0,
@@ -239,7 +269,7 @@ const AnimationIndex DEFAULT_ANIM = {
 
 const AnimatedSprite DEFAULT_ANIMATED_SPRITE = {
     .rotation = 0.0f,
-    .pos = (Vector2){ 0, 0 },
+    .position = (Vector2){ 0, 0 },
     .scale = (Vector2){ 1.0f, 1.0f },
     .flip = (Vector2){ 1, 1 },
     .anim = DEFAULT_ANIM
@@ -249,7 +279,7 @@ const AnimatedSprite DEFAULT_ANIMATED_SPRITE = {
 
 const Text DEFAULT_TEXT = {
     .size = 48,
-    .pos = (Vector2){ 40, 40 },
+    .position = (Vector2){ 40, 40 },
     .hue = rl::Hue.WHITE,
     .nameHue = rl::Hue.GOLD,
     // you set these:

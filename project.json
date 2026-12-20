@@ -35,7 +35,19 @@
       // Additional libraries, sources
       // and overrides of global settings here.
       "linked-libraries": ["raylib"],
-      "link-args": ["-Wl,-Bstatic", "-Wl,-Bdynamic"]
+      "link-args": ["-Wl,-Bstatic", "-Wl,-Bdynamic"],
+      // platform target;
+      "target": "linux-x64",
+    },
+    "GameEngine.exe": {
+      // Executable or library.
+      "type": "executable",
+      // Additional libraries, sources
+      // and overrides of global settings here.
+      "linked-libraries": ["raylib"],
+      "link-args": ["-Wl,-Bstatic", "-Wl,-Bdynamic"],
+      // platform target;
+      "target": "windows-x64",
     },
   },
   // Global settings.
