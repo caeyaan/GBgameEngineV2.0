@@ -1,15 +1,17 @@
+<!-- TODO: Add (and figure out) zlib license
+-->
 # GB Game Engine v2.0
 
-A small library (not really a game engine) for making games in C3!
-It's built on top of Raylib, so you can benefit from it too.
+A small library (not really a game engine) for making games in [C3](https://c3-lang.org/)!
+It's built on top of [Raylib](https://www.raylib.com/), so you can benefit from it too.
 
 It's inspired by Raylib itself, Scratch and the Godot Game Engine.
 
-The GB Game Engine v2.0 supports (not yet):
-- Animated Sprites, from an atlas
-- Simple collisions
-- A small text engine
-- Simple "point at" functionality
+The GB Game Engine v2.0 supports:
+- **Animated Sprites** (spritesheet-based)
+- **Simple collisions**
+- **A small text engine**
+- Other useful utilities
 
 The tile version, built on the above, will also have:
 - One or more tile layers, with a main one
@@ -48,15 +50,24 @@ fn void main()
 }
 ```
 
-Note that:
-* `gb::running`
-* `gb::draw()`
-* `gb::endDraw()`
 
-Exist solely to make the code more cohesive (and clear the screen automatically in the case of `draw()`), but you can just use the Raylib counterparts.
+----------
+
+## Dependencies
+
+Only Raylib and a C3 compiler (c3c) are required.
+
+For example, to install them on Arch Linux system-wide:
+```sh
+sudo pacman -S --needed raylib c3c
+```
+
+> [!NOTE]
+> For other operating systems, read and follow the installation guides: [Raylib](https://github.com/raysan5/raylib#installing-and-building-raylib-on-multiple-platforms) and [c3c](https://c3-lang.org/getting-started/prebuilt-binaries/).
+> Raylib also has a simple [installer](https://raysan5.itch.io/raylib/purchase?popup=1) for Windows.
 
 
-## Name choice
+## About the name choice
 
 Why the name "GB Game Engine v2.0", especially since it's not a game engine?
 
