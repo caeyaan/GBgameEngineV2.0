@@ -1,5 +1,3 @@
-<!-- TODO: Add (and figure out) zlib license
--->
 # GB Game Engine v2.0
 
 A small library (not really a game engine) for making games in [C3](https://c3-lang.org/)!
@@ -7,7 +5,11 @@ It's built on top of [Raylib](https://www.raylib.com/), so you can benefit from 
 
 It's inspired by Raylib itself, Scratch and the Godot Game Engine.
 
-The GB Game Engine v2.0 supports:
+----------
+
+## Provided stuff
+
+The GB Game Engine v2.0 provides:
 - **Animated Sprites** (spritesheet-based)
 - **Simple collisions**
 - **A small text engine**
@@ -16,8 +18,6 @@ The GB Game Engine v2.0 supports:
 The tile version, built on the above, will also have:
 - One or more tile layers, with a main one
 - Sprite type, which can interact with the tiles
-
-----------
 
 ## Example program
 
