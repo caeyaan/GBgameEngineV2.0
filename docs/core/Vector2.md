@@ -15,6 +15,3 @@ Vector2 a = { 1, 2 };
 Vector2 b = { 3, 4 };
 Vector2 sum = addVec2(a, b); // { 4, 6 }
 ```
-
-
-[(Go back to index)](index.md)

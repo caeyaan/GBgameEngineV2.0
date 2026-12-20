@@ -44,6 +44,3 @@ fn void main()
     gb::close();
 }
 ```
-
-
-[(Go back to index)](index.md)

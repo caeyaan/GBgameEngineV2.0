@@ -28,6 +28,3 @@ while (gb::running)
     if (bob.bobFlipTimer.isOver()) puts("The time has come!");
 }
 ```
-
-
-[(Go back to index)](index.md)
