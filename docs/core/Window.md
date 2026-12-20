@@ -9,20 +9,14 @@ int         .width;
 int         .height;
 ```
 
-## Methods
-
-None.
-
-----------
-
-### Window related globals
+## Global variables
 
 ```C3
 bool        running;        // Track whether window should close or not.
 Window      window;         // The program's window.
 ```
 
-### Window related optional functions
+## Global functions
 
 ```C3
 void        init(char* name);       // initialize window and some services
@@ -50,5 +44,6 @@ fn void main()
     gb::close();
 }
 ```
+
 
 [(Go back to index)](index.md)
