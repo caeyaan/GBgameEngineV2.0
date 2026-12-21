@@ -49,32 +49,25 @@ struct State
     bool prevValue;
 }
 
+
 fn void State.update(State* s)
 {
     s.prevValue = s.value;
 }
 
-
 fn bool State.becameTrue(State* s)
 {
-    bool result = ((s.value == true) && (s.prevValue == false));
-    s.update();
-    return result;
+    return ((s.value == true) && (s.prevValue == false));
 }
 
 fn bool State.becameFalse(State* s)
 {
-    bool result = ((s.value == false) && (s.prevValue == true));
-    s.update();
-    return result;
+    return ((s.value == false) && (s.prevValue == true));
 }
-
 
 fn bool State.changed(State* s)
 {
-    bool result = s.value != s.prevValue;
-    s.update();
-    return result;
+    return s.value != s.prevValue;
 }
 
 

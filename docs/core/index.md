@@ -7,3 +7,4 @@ These are all the *core* types:
 * [Hitbox](Hitbox.md)
 * [Sprite](Sprite.md)
 * [Text](Text.md)
+* [State](State.md)
