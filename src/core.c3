@@ -16,6 +16,8 @@ fn Vector2 addVec2(Vector2 a, Vector2 b)
 }
 
 
+//  Timer
+
 struct Timer
 {
     double beginTime;
@@ -36,6 +38,43 @@ fn bool Timer.isOver(Timer* s)
 fn double Timer.getDelta(Timer* s)
 {
     return (rl::getTime() - s.beginTime);
+}
+
+
+// State
+
+struct State
+{
+    bool value;
+    bool prevValue;
+}
+
+fn void State.update(State* s)
+{
+    s.prevValue = s.value;
+}
+
+
+fn bool State.becameTrue(State* s)
+{
+    bool result = ((s.value == true) && (s.prevValue == false));
+    s.update();
+    return result;
+}
+
+fn bool State.becameFalse(State* s)
+{
+    bool result = ((s.value == false) && (s.prevValue == true));
+    s.update();
+    return result;
+}
+
+
+fn bool State.changed(State* s)
+{
+    bool result = s.value != s.prevValue;
+    s.update();
+    return result;
 }
 
 
