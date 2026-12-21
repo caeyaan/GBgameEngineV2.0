@@ -33,15 +33,24 @@ dialog.print();                     // print nothing (clear screen)
 
 Each `.print()` updates the text and name to the strings you passed, *only if* they're non-empty.
 
+For example:
+```C3
+dialog.text = "foo";
+dialog.print("baz");
+puts(dialog.text);                  // prints "baz"
+```
+
 
 ## Usage example
 
 ```C3
-Timer bobFlipTimer;
-bobFlipTimer.start(5);
+Text dialog = DEFAULT_TEXT;
+dialog.font = rl::loadFont("assets/font.ttf");
 
 while (gb::running)
 {
-    if (bob.bobFlipTimer.isOver()) puts("The time has come!");
+    gb::draw();
+    dialog.print("Hello, world!");
+    gb::endDraw();
 }
 ```
