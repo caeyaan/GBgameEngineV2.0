@@ -5,6 +5,7 @@ fn void main()
 {
     gb::window = { .width = 400, .height = 550 };
     gb::init("GB Game Engine v2.0 shocase");
+    defer gb::close();
 
     Text dialog = {
         .size = 48,
@@ -48,5 +49,4 @@ fn void main()
         }
         gb::endDraw();
     }
-    gb::close();
 }

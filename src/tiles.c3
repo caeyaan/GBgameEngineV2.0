@@ -20,7 +20,7 @@ struct TilesSprite
 
 fn void TilesSprite.updateProperties(TilesSprite* s)
 {
-    s.position = gb::addVec2(s.position, s.speed);
+    s.position = gb::addVec2(s.position, s.velocity);
 
     s.hitbox = {
         .rotation = s.rotation + s.hitbox.rotationOffset,
