@@ -7,6 +7,10 @@ fn void main()
     gb::init("GB Game Engine v2.0 shocase");
     defer gb::close();
 
+    Music mainTheme = rl::loadMusicStream("assets/I AM Your Neighbor.mp3");
+    defer rl::unloadMusicStream(mainTheme);
+    rl::playMusicStream(mainTheme);
+
     Text dialog = {
         .size = 48,
         .position = (Vector2){ 40, 256 },
@@ -32,7 +36,7 @@ fn void main()
     defer rl::unloadTexture(bob.texture);
 
     Timer bobFlipTimer;
-    bobFlipTimer.start(2.56);
+    bobFlipTimer.start(4.8);
 
     while (gb::running)
     {
@@ -48,5 +52,7 @@ fn void main()
             dialog.print("HELLO! I'M BOB.", "BOB");
         }
         gb::endDraw();
+
+        rl::updateMusicStream(mainTheme);
     }
 }
