@@ -194,8 +194,7 @@ fn void Text.print(Text* s, char* text = "", char* name = "")
     rl::drawTextEx(s.font, s.text, s.position, s.size, 0, s.hue);
 
     // optional name
-    if (!*name) return;
-    s.name = name;
+    if (*name) s.name = name;
     rl::drawTextEx(
         s.font,
         s.name,
