@@ -7,7 +7,10 @@ A special bool-like type you can use for managing game states that require knowi
 ```C3
 bool value;
 bool prevValue;
+Timer timer;
 ```
+
+The `timer` is just "bundled" for convenience and is not used in the `State` methods.
 
 ## Methods
 
@@ -29,7 +32,12 @@ while (gb::running)
 {
     spaceKeyHeld.value = (bool)rl::isKeyDown(rl::Key.KEY_SPACE);
 
-    if (spaceKeyHeld.becameTrue()) rl::playSound(bip);
+    if (spaceKeyHeld.becameTrue()) 
+    {
+        rl::playSound(bip);
+        spaceKeyHeld.timer.start(2);
+    }
+
     gb::draw();
     {
         if (spaceKeyHeld.value()) message.print("the space key is indeed being pressed!");
