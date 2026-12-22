@@ -47,6 +47,7 @@ struct State
 {
     bool value;
     bool prevValue;
+    Timer timer;
 }
 
 
@@ -292,6 +293,8 @@ fn void close()
 /* * * * * * * * * * * * *
  * Default Struct Values *
  * * * * * * * * * * * * */
+
+const State DEFAULT_STATE = { .value = false, .prevValue = false };
 
 const AnimationIndex DEFAULT_ANIM = {
     .first = 0,
