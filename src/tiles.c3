@@ -8,11 +8,56 @@ import rl;
 // - With a top-down view (e.g. Undertale and other RPGs)
 // All with this single `tiles` module!!
 
+
+const int MAX_TILES_ON_SCREEN = 4096; // WARNING: change this based on your needs
+
+
+/* * * * *
+ * Tiles *
+ * * * * */
+
+constdef TileType
+{
+    AIR,
+    DOOR,
+    INTERACTABLE,
+    WATER,
+    LADDER,
+    STAIR,
+    SOLID,
+    // add your own!
+}
+
+struct Tile
+{
+    TileType type;
+    Vector2 position;
+    Vector2 scale;
+    Vector2 flip;
+    Hitbox hitbox;
+    AnimationIndex anim;
+}
+
+struct TileMap
+{
+    Vector2 gridSize;
+    Tile[MAX_TILES_ON_SCREEN] tiles;
+    Texture2D tileset;
+}
+
+fn void TileMap.update(TileMap* s) {}
+fn void TileMap.draw(TileMap* s) {}
+
+
+/* * * * * * * *
+ * TilesSprite *
+ * * * * * * * */
+
 struct TilesSprite
 {
     float rotation;
     Vector2 position;
-    Vector2 velocity; // not in Sprite
+    Vector2 speed; // not in Sprite
     Hitbox hitbox;
     AnimatedSprite visual;
 }
