@@ -1,5 +1,10 @@
 import gb;
 import rl;
+import tiles;
+
+TileMap tileLayer2 = (TileMap){
+    .gridSize = { 4, 4 },
+};
 
 fn void main()
 {
@@ -35,6 +40,13 @@ fn void main()
     bob.texture = rl::loadTexture("assets/Bob.png");
     defer rl::unloadTexture(bob.texture);
 
+
+    tileLayer2 = {
+        .tileset = rl::loadTexture("assets/tiles.png"),
+    };
+    defer rl::unloadTexture(tileLayer2.tileset);
+
+
     Timer bobFlipTimer;
     bobFlipTimer.start(4.8);
 
@@ -50,6 +62,7 @@ fn void main()
         {
             bob.draw();
             dialog.print("HELLO! I'M BOB.", "BOB");
+            tileLayer2.draw();
         }
         gb::endDraw();
 

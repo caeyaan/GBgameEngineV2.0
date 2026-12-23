@@ -12,7 +12,7 @@ import rl;
 // 2048 should be enough even for high resolutions,
 // in fact you might want to lower it down if you
 // have more than a single `TileMap`
-const IVector2 MAX_GRID_SZ = { 64, 36 };
+const IVector2 MAX_GRID_SZ = { 65, 37 };
 
 
 /* * * * *
@@ -110,7 +110,33 @@ struct TileMap
     Texture2D tileset;
 }
 
-fn void TileMap.update(TileMap* s) {}
+fn void TileMap.init(TileMap* s)
+{
+    for (int x = 0; x++< s.gridSize.x;)
+    {
+        for (int y = 0; y++< s.gridSize.y;)
+        {
+            // should be working
+            s.tiles[x][y].position = (Vector2){
+                x * s.tiles[x][y].anim.realFrameSize.x,
+                y * s.tiles[x][y].anim.realFrameSize.y,
+            };
+        }
+    }
+}
+
+fn void TileMap.update(TileMap* s)
+{
+    for (int x = 0; x++< s.gridSize.x;)
+    {
+        for (int y = 0; y++< s.gridSize.y;)
+        {
+            s.tiles[x][y].position.x += 0;
+            s.tiles[x][y].position.y += 0;
+        }
+    }
+}
+
 fn void TileMap.draw(TileMap* s)
 {
     for (int x = 0; x++< s.gridSize.x;)
@@ -159,3 +185,17 @@ fn void TilesSprite.updateProperties(TilesSprite* s)
 // TODO: Camera type
 
 // TODO: Draw Tiles and updating camera
+
+
+/* * * * * * * * * * * * *
+ * Default Struct Values *
+ * * * * * * * * * * * * */
+
+Tile DEFAULT_TILE = {
+    .type = TileType.SOLID,
+    .position = { 0, 0 },
+    .scale = { 1, 1 },
+    .flip = { 1, 1 },
+    .anim = gb::DEFAULT_ANIM,
+    .hitbox = gb::DEFAULT_HITBOX,
+};
