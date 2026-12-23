@@ -10,6 +10,12 @@ import std::io;
  * Simple Utilities  *
  * * * * * * * * * * */
 
+struct IVector2
+{
+    int x;
+    int y;
+}
+
 fn Vector2 addVec2(Vector2 a, Vector2 b)
 {
     return { a.x + b.x, b.x + b.y };

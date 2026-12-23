@@ -8,8 +8,11 @@ import rl;
 // - With a top-down view (e.g. Undertale and other RPGs)
 // All with this single `tiles` module!!
 
-
-const int MAX_TILES_ON_SCREEN = 4096; // WARNING: change this based on your needs
+// WARNING: change this based on your needs
+// 2048 should be enough even for high resolutions,
+// in fact you might want to lower it down if you
+// have more than a single `TileMap`
+const IVector2 MAX_GRID_SZ = { 64, 36 };
 
 
 /* * * * *
@@ -28,6 +31,8 @@ constdef TileType
     // add your own!
 }
 
+// you shouldn't use the Tile struct itself.
+
 struct Tile
 {
     TileType type;
@@ -38,15 +43,84 @@ struct Tile
     AnimationIndex anim;
 }
 
+fn void Tile.update(Tile* s)
+{
+    s.anim.durationleft -= rl::getFrameTime();
+
+    if (s.anim.durationleft <= 0)
+    {
+        s.anim.durationleft = s.anim.speed;
+        s.anim.current++;
+
+        if (s.anim.current > s.anim.last)
+        {
+            switch (s.anim.type)
+            {
+                case AnimationType.REPEATING:
+                    s.anim.current = s.anim.first;
+                    break;
+                case AnimationType.ONESHOT:
+                    s.anim.current = s.anim.last;
+                    break;
+            }
+            // repeating
+        }
+    }
+}
+
+fn Rectangle Tile.getFrame(Tile* s)
+{
+    int x = (int)s.anim.current % s.anim.framesPerRow
+        * (int)s.anim.realFrameSize.x;
+    int y = (int)s.anim.current / s.anim.framesPerRow
+        * (int)s.anim.realFrameSize.y;
+
+    return (Rectangle){
+        (float)x, (float)y, s.flip.x * s.anim.realFrameSize.x,
+        s.flip.y * s.anim.realFrameSize.y
+    };
+}
+
+fn void Tile.draw(Tile* s, Texture2D texture)
+{
+    s.update();
+
+    rl::drawTexturePro(
+        texture,
+        s.getFrame(), // source
+        (Rectangle){
+            s.position.x,
+            s.position.y, // destination
+            s.anim.realFrameSize.x * s.scale.x,
+            s.anim.realFrameSize.y * s.scale.y
+        },
+        (Vector2){ 0, 0 },
+        0.0f,
+        rl::Hue.WHITE
+    );
+}
+
+
+// actual tilemap you use
+
 struct TileMap
 {
     Vector2 gridSize;
-    Tile[MAX_TILES_ON_SCREEN] tiles;
+    Tile[MAX_GRID_SZ.x][MAX_GRID_SZ.y] tiles;
     Texture2D tileset;
 }
 
 fn void TileMap.update(TileMap* s) {}
-fn void TileMap.draw(TileMap* s) {}
+fn void TileMap.draw(TileMap* s)
+{
+    for (int x = 0; x++< s.gridSize.x;)
+    {
+        for (int y = 0; y++< s.gridSize.y;)
+        {
+            s.tiles[x][y].draw(s.tileset);
+        }
+    }
+}
 
 
 /* * * * * * * *
@@ -65,7 +139,7 @@ struct TilesSprite
 
 fn void TilesSprite.updateProperties(TilesSprite* s)
 {
-    s.position = gb::addVec2(s.position, s.velocity);
+    s.position = gb::addVec2(s.position, s.speed);
 
     s.hitbox = {
         .rotation = s.rotation + s.hitbox.rotationOffset,
