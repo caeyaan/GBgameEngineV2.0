@@ -12,6 +12,7 @@ Vector2         positionOffset;     // Position offset from its (optional) "pare
 Vector2         position;           // Real AnimatedSprite's position
 Vector2         scale;              // Texture scale (real size is 1.0f)
 Vector2         flip;               // Horizontal and vertical texture flip
+Color           tint;               // Color tint. Can be used for transparency
 AnimationIndex  anim;               // The AnimatedSprite's AnimationIndex
 Texture2D       texture;            // Spritesheet source
 ```

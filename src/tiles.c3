@@ -1,6 +1,7 @@
 module tiles;
 import gb;
 import rl;
+import std::io;
 
 // This module will be, in the future, for tiles and sprites that interact with tiles.
 // NOTE: The idea is that Tiles, TilesSprite etc should work both:
@@ -121,9 +122,9 @@ struct TileMap
 
 fn void TileMap.init(TileMap* s)
 {
-    for (int x = 0; x++< s.gridSize.x;)
+    for (int x = 0; x < s.gridSize.x; x++)
     {
-        for (int y = 0; y++< s.gridSize.y;)
+        for (int y = 0; y < s.gridSize.y; y++)
         {
             // should be working
             s.tiles[x][y] = DEFAULT_TILE;
@@ -131,7 +132,7 @@ fn void TileMap.init(TileMap* s)
                 x * s.tiles[x][y].anim.realFrameSize.x,
                 y * s.tiles[x][y].anim.realFrameSize.y,
             };
-            s.tiles[x][y].anim.framesPerRow = 0;
+            s.tiles[x][y].anim.framesPerRow = 2;
         }
     }
 }
@@ -150,9 +151,10 @@ fn void TileMap.update(TileMap* s)
 
 fn void TileMap.draw(TileMap* s)
 {
-    for (int x = 0; x++< s.gridSize.x;)
+    io::printf("%d, %d\n", s.gridSize.x, s.gridSize.y);
+    for (int x = 0; x < s.gridSize.x; x++)
     {
-        for (int y = 0; y++< s.gridSize.y;)
+        for (int y = 0; y < s.gridSize.y; y++)
         {
             s.tiles[x][y].draw(s.tileset);
         }
@@ -196,3 +198,10 @@ fn void TilesSprite.updateProperties(TilesSprite* s)
 // TODO: Camera type
 
 // TODO: Draw Tiles and updating camera
+
+
+/* * * * * * * * * * * * *
+ * Default Types Values  *
+ * * * * * * * * * * * * */
+
+const TileMap DEFAULT_TILEMAP = { .gridSize = { 17, 10 } };

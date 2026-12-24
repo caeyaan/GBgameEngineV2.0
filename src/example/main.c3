@@ -2,9 +2,7 @@ import gb;
 import rl;
 import tiles;
 
-TileMap tileLayer2 = (TileMap){
-    .gridSize = { 4, 4 },
-};
+TileMap tileLayer2 = tiles::DEFAULT_TILEMAP;
 
 fn void main()
 {
@@ -41,9 +39,8 @@ fn void main()
     defer rl::unloadTexture(bob.texture);
 
 
-    tileLayer2 = {
-        .tileset = rl::loadTexture("assets/tiles.png"),
-    };
+    tileLayer2.tileset = rl::loadTexture("assets/tiles.png");
+    tileLayer2.init();
     defer rl::unloadTexture(tileLayer2.tileset);
 
 
@@ -52,6 +49,7 @@ fn void main()
 
     while (gb::running)
     {
+        if (rl::isKeyPressed(rl::Key.KEY_F)) rl::toggleFullscreen();
         if (bobFlipTimer.isOver())
         {
             bob.flip.x *= -1;
