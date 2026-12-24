@@ -10,10 +10,11 @@ import std::io;
 // All with this single `tiles` module!!
 
 // WARNING: change this based on your needs
-// 2048 should be enough even for high resolutions,
+// 64*36 should be enough even for high resolutions,
 // in fact you might want to lower it down if you
 // have more than a single `TileMap`
 const IVector2 MAX_GRID_SZ = { 65, 37 };
+// do remember to add 1 to your desired numbers
 
 
 /* * * * *
@@ -116,23 +117,23 @@ const Tile DEFAULT_TILE = {
 struct TileMap
 {
     Vector2 gridSize;
+    Tile properties; // Default tile properties
     Tile[MAX_GRID_SZ.x][MAX_GRID_SZ.y] tiles;
     Texture2D tileset;
 }
 
-fn void TileMap.init(TileMap* s)
+fn void TileMap.copyProperties(TileMap* s)
 {
     for (int x = 0; x < s.gridSize.x; x++)
     {
         for (int y = 0; y < s.gridSize.y; y++)
         {
-            // should be working
-            s.tiles[x][y] = DEFAULT_TILE;
+            // works!
+            s.tiles[x][y] = s.properties; // this, essentially.
             s.tiles[x][y].position = (Vector2){
-                x * s.tiles[x][y].anim.realFrameSize.x,
-                y * s.tiles[x][y].anim.realFrameSize.y,
+                x * s.properties.anim.realFrameSize.x * s.properties.scale.x,
+                y * s.properties.anim.realFrameSize.x * s.properties.scale.y,
             };
-            s.tiles[x][y].anim.framesPerRow = 2;
         }
     }
 }
@@ -204,4 +205,7 @@ fn void TilesSprite.updateProperties(TilesSprite* s)
  * Default Types Values  *
  * * * * * * * * * * * * */
 
-const TileMap DEFAULT_TILEMAP = { .gridSize = { 17, 10 } };
+const TileMap DEFAULT_TILEMAP = {
+    .gridSize = { 17, 10 },
+    .properties = DEFAULT_TILE,
+};

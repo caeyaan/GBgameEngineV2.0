@@ -40,7 +40,8 @@ fn void main()
 
 
     tileLayer2.tileset = rl::loadTexture("assets/tiles.png");
-    tileLayer2.init();
+    tileLayer2.properties.scale = { 16, 16 };
+    tileLayer2.properties.anim.framesPerRow = 14;
     defer rl::unloadTexture(tileLayer2.tileset);
 
 
@@ -49,6 +50,9 @@ fn void main()
 
     while (gb::running)
     {
+        tileLayer2.copyProperties();
+        tileLayer2.update();
+
         if (rl::isKeyPressed(rl::Key.KEY_F)) rl::toggleFullscreen();
         if (bobFlipTimer.isOver())
         {
@@ -58,9 +62,9 @@ fn void main()
 
         gb::draw();
         {
+            tileLayer2.draw();
             bob.draw();
             dialog.print("HELLO! I'M BOB.", "BOB");
-            tileLayer2.draw();
         }
         gb::endDraw();
 
