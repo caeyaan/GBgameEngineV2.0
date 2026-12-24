@@ -1,7 +1,6 @@
 module tiles;
 import gb;
 import rl;
-import std::io;
 
 // This module will be, in the future, for tiles and sprites that interact with tiles.
 // NOTE: The idea is that Tiles, TilesSprite etc should work both:
@@ -134,6 +133,7 @@ fn void TileMap.copyProperties(TileMap* s)
                 x * s.properties.anim.realFrameSize.x * s.properties.scale.x,
                 y * s.properties.anim.realFrameSize.x * s.properties.scale.y,
             };
+            s.tiles[x][y].anim.current = x + y; // smoll tiles effect
         }
     }
 }
@@ -152,7 +152,6 @@ fn void TileMap.update(TileMap* s)
 
 fn void TileMap.draw(TileMap* s)
 {
-    io::printf("%d, %d\n", s.gridSize.x, s.gridSize.y);
     for (int x = 0; x < s.gridSize.x; x++)
     {
         for (int y = 0; y < s.gridSize.y; y++)
