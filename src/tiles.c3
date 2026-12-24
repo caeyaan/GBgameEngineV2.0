@@ -43,7 +43,7 @@ struct Tile
     AnimationIndex anim;
 }
 
-fn void Tile.update(Tile* s)
+fn void Tile.updateAnim(Tile* s)
 {
     s.anim.durationleft -= rl::getFrameTime();
 
@@ -83,7 +83,7 @@ fn Rectangle Tile.getFrame(Tile* s)
 
 fn void Tile.draw(Tile* s, Texture2D texture)
 {
-    s.update();
+    s.updateAnim();
 
     rl::drawTexturePro(
         texture,
@@ -99,6 +99,15 @@ fn void Tile.draw(Tile* s, Texture2D texture)
         rl::Hue.WHITE
     );
 }
+
+const Tile DEFAULT_TILE = {
+    .type = TileType.SOLID,
+    .position = { 0, 0 },
+    .scale = { 1, 1 },
+    .flip = { 1, 1 },
+    .anim = gb::DEFAULT_ANIM,
+    .hitbox = gb::DEFAULT_HITBOX,
+};
 
 
 // actual tilemap you use
@@ -117,10 +126,12 @@ fn void TileMap.init(TileMap* s)
         for (int y = 0; y++< s.gridSize.y;)
         {
             // should be working
+            s.tiles[x][y] = DEFAULT_TILE;
             s.tiles[x][y].position = (Vector2){
                 x * s.tiles[x][y].anim.realFrameSize.x,
                 y * s.tiles[x][y].anim.realFrameSize.y,
             };
+            s.tiles[x][y].anim.framesPerRow = 0;
         }
     }
 }
@@ -185,17 +196,3 @@ fn void TilesSprite.updateProperties(TilesSprite* s)
 // TODO: Camera type
 
 // TODO: Draw Tiles and updating camera
-
-
-/* * * * * * * * * * * * *
- * Default Struct Values *
- * * * * * * * * * * * * */
-
-Tile DEFAULT_TILE = {
-    .type = TileType.SOLID,
-    .position = { 0, 0 },
-    .scale = { 1, 1 },
-    .flip = { 1, 1 },
-    .anim = gb::DEFAULT_ANIM,
-    .hitbox = gb::DEFAULT_HITBOX,
-};
