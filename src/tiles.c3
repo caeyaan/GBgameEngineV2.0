@@ -121,7 +121,7 @@ struct TileMap
     Texture2D tileset;
 }
 
-fn void TileMap.copyProperties(TileMap* s)
+fn void TileMap.update(TileMap* s)
 {
     for (int x = 0; x < s.gridSize.x; x++)
     {
@@ -134,18 +134,6 @@ fn void TileMap.copyProperties(TileMap* s)
                 y * s.properties.anim.realFrameSize.x * s.properties.scale.y,
             };
             s.tiles[x][y].anim.current = x + y; // smoll tiles effect
-        }
-    }
-}
-
-fn void TileMap.update(TileMap* s)
-{
-    for (int x = 0; x++< s.gridSize.x;)
-    {
-        for (int y = 0; y++< s.gridSize.y;)
-        {
-            s.tiles[x][y].position.x += 0;
-            s.tiles[x][y].position.y += 0;
         }
     }
 }

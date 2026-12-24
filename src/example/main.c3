@@ -50,7 +50,6 @@ fn void main()
 
     while (gb::running)
     {
-        tileLayer2.copyProperties();
         tileLayer2.update();
 
         if (rl::isKeyPressed(rl::Key.KEY_F)) rl::toggleFullscreen();
