@@ -53,6 +53,12 @@ fn void main()
         tileLayer2.update();
 
         if (rl::isKeyPressed(rl::Key.KEY_F)) rl::toggleFullscreen();
+
+        if (rl::isKeyDown(rl::Key.KEY_W)) bob.position.y -= 2;
+        if (rl::isKeyDown(rl::Key.KEY_A)) bob.position.x -= 2;
+        if (rl::isKeyDown(rl::Key.KEY_S)) bob.position.y += 2;
+        if (rl::isKeyDown(rl::Key.KEY_D)) bob.position.x += 2;
+
         if (bobFlipTimer.isOver())
         {
             bob.flip.x *= -1;
