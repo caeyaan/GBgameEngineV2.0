@@ -105,6 +105,7 @@ struct AnimatedSprite
     Vector2 position;
     Vector2 scale;
     Vector2 flip;
+    Color tint;
     AnimationIndex anim;
     Texture2D texture;
 }
@@ -165,7 +166,7 @@ fn void AnimatedSprite.draw(AnimatedSprite* s)
             0, 0
         }, // sprite anchor position (0,0 = top left) for drawing other pixels
         s.rotation,
-        rl::Hue.WHITE
+        s.tint
     );
 }
 
@@ -320,6 +321,7 @@ const AnimatedSprite DEFAULT_ANIMATED_SPRITE = {
     .position = (Vector2){ 0, 0 },
     .scale = (Vector2){ 1.0f, 1.0f },
     .flip = (Vector2){ 1, 1 },
+    .tint = rl::Hue.WHITE,
     .anim = DEFAULT_ANIM
     // You should load the texture
 };
