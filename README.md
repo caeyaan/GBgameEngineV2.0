@@ -73,3 +73,12 @@ If you want to use the same Raylib C3 bindings as I do, [here's the repo](https:
 Why the name "GB Game Engine v2.0", especially since it's not a game engine?
 
 Well, because it's the successor to its [Scratch](https://scratch.mit.edu/projects/1276794622/) version. Calling it a "scratch library" would have sounded pretty weird!
+
+----------
+
+### Todo
+
+> [!WARNING]
+> Currently the projects won't be built for Windows: i don't want proprietary MSVC.
+> **Solution** -> https://tauri.app/start/
+> By compiling to WASM (ez) and using the smoll Tauri thing, the final app might be still pretty small
