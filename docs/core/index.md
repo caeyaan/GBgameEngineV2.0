@@ -8,3 +8,4 @@ These are all the *core* types:
 * [Sprite](Sprite.md)
 * [Text](Text.md)
 * [State](State.md)
+* [Camera](Camera.md)

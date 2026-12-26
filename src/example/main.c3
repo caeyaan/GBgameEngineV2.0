@@ -48,16 +48,21 @@ fn void main()
     Timer bobFlipTimer;
     bobFlipTimer.start(4.8);
 
+    Camera2D camera = {
+        .rotation = 0.0f,
+        .zoom = 0.6,
+    };
+
     while (gb::running)
     {
         tileLayer2.update();
 
         if (rl::isKeyPressed(rl::Key.KEY_F)) rl::toggleFullscreen();
 
-        if (rl::isKeyDown(rl::Key.KEY_W)) bob.position.y -= 2;
-        if (rl::isKeyDown(rl::Key.KEY_A)) bob.position.x -= 2;
-        if (rl::isKeyDown(rl::Key.KEY_S)) bob.position.y += 2;
-        if (rl::isKeyDown(rl::Key.KEY_D)) bob.position.x += 2;
+        if (rl::isKeyDown(rl::Key.KEY_W)) bob.position.y -= 10;
+        if (rl::isKeyDown(rl::Key.KEY_A)) bob.position.x -= 10;
+        if (rl::isKeyDown(rl::Key.KEY_S)) bob.position.y += 10;
+        if (rl::isKeyDown(rl::Key.KEY_D)) bob.position.x += 10;
 
         if (bobFlipTimer.isOver())
         {
@@ -67,8 +72,19 @@ fn void main()
 
         gb::draw();
         {
-            tileLayer2.draw();
-            bob.draw();
+            camera.offset = {
+                rl::getScreenWidth() / 2f - 70f,
+                rl::getScreenHeight() / 2f - 150f,
+            };
+
+            gb::inView(camera, bob.position);
+            {
+                tileLayer2.draw();
+
+                bob.draw();
+            }
+            gb::endView();
+
             dialog.print("HELLO! I'M BOB.", "BOB");
         }
         gb::endDraw();

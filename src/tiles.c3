@@ -8,10 +8,10 @@ import rl;
 // - With a top-down view (e.g. Undertale and other RPGs)
 // All with this single `tiles` module!!
 
-// WARNING: change this based on your needs
+// WARNING: change MAX_GRID_SZ based on your needs.
 // 64*36 should be enough even for high resolutions,
 // in fact you might want to lower it down if you
-// have more than a single `TileMap`
+// have more than a single `TileMap`.
 const IVector2 MAX_GRID_SZ = { 65, 37 };
 // do remember to add 1 to your desired numbers
 
@@ -180,8 +180,6 @@ fn void TilesSprite.updateProperties(TilesSprite* s)
         .position = gb::addVec2(s.position, s.visual.positionOffset),
     };
 }
-
-// TODO: Tile type
 
 // TODO: Camera type
 

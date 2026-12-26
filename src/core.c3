@@ -248,6 +248,21 @@ fn void Text.print(Text* s, char* text = "", char* name = "")
     );
 }
 
+/* * * * * * *
+ * Camera2D  *
+ * * * * * * */
+
+fn void inView(Camera2D cam, Vector2 target)
+{
+    cam.target = target;
+    rl::beginMode2D(cam);
+}
+
+fn void endView()
+{
+    rl::endMode2D();
+}
+
 
 /* * * * * *
  * Window  *
