@@ -43,6 +43,7 @@ fn void main()
     tileLayer2.properties.scale = { 16, 16 };
     tileLayer2.properties.anim.framesPerRow = 14;
     defer rl::unloadTexture(tileLayer2.tileset);
+    tileLayer2.init();
 
 
     Timer bobFlipTimer;

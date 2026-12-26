@@ -1,6 +1,7 @@
 module tiles;
 import gb;
 import rl;
+import std::math::random;
 
 // This module will be, in the future, for tiles and sprites that interact with tiles.
 // NOTE: The idea is that Tiles, TilesSprite etc should work both:
@@ -117,9 +118,24 @@ struct TileMap
 {
     Vector2 gridSize;
     Tile properties; // Default tile properties
+    int[MAX_GRID_SZ.x][MAX_GRID_SZ.y] sourceMap;
     Tile[MAX_GRID_SZ.x][MAX_GRID_SZ.y] tiles;
     Texture2D tileset;
 }
+
+
+fn void TileMap.init(TileMap* s)
+{
+    for (int x = 0; x < s.gridSize.x; x++)
+    {
+        for (int y = 0; y < s.gridSize.y; y++)
+        {
+            // TODO: Make this read source level instead of random:
+            s.sourceMap[x][y] = random::rand_in_range(0, 12);
+        }
+    }
+}
+
 
 fn void TileMap.update(TileMap* s)
 {
@@ -133,7 +149,9 @@ fn void TileMap.update(TileMap* s)
                 x * s.properties.anim.realFrameSize.x * s.properties.scale.x,
                 y * s.properties.anim.realFrameSize.x * s.properties.scale.y,
             };
-            s.tiles[x][y].anim.current = x + y; // smoll tiles effect
+
+            s.tiles[x][y].anim.current = s.sourceMap[x][y];
+            //s.tiles[x][y].anim.current = x + y; // smoll tiles effect
         }
     }
 }
