@@ -41,6 +41,7 @@ struct Tile
     Vector2 position;
     Vector2 scale;
     Vector2 flip;
+    Color tint;
     Hitbox hitbox;
     AnimationIndex anim;
 }
@@ -98,7 +99,7 @@ fn void Tile.draw(Tile* s, Texture2D texture)
         },
         (Vector2){ 0, 0 },
         0.0f,
-        rl::Hue.WHITE
+        s.tint,
     );
 }
 
