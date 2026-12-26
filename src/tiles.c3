@@ -108,6 +108,7 @@ const Tile DEFAULT_TILE = {
     .position = { 0, 0 },
     .scale = { 1, 1 },
     .flip = { 1, 1 },
+    .tint = rl::Hue.WHITE,
     .anim = gb::DEFAULT_ANIM,
     .hitbox = gb::DEFAULT_HITBOX,
 };

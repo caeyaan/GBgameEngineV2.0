@@ -5,6 +5,10 @@ It's built on top of [Raylib](https://www.raylib.com/), so you can benefit from 
 
 It's inspired by Raylib itself, Scratch and the Godot Game Engine.
 
+> [!NOTE]
+> I am not a good programmer. I'm making this for learning!
+> Also, no AI was used here.
+
 ----------
 
 ## Provided stuff
@@ -76,9 +80,9 @@ Well, because it's the successor to its [Scratch](https://scratch.mit.edu/projec
 
 ----------
 
-### Todo
-
 > [!WARNING]
-> Currently the projects won't be built for Windows: i don't want proprietary MSVC.
-> **Solution** -> https://tauri.app/start/
-> By compiling to WASM (ez) and using the smoll Tauri thing, the final app might be still pretty small
+> Currently the projects won't be built for Windows: i don't want to install proprietary MSVC.
+> So i'll use Tauri -> https://tauri.app/start/
+> By compiling to WASM (should be doable) and using the Tauri thing, the final app should still come out pretty small and run on Windows.
+> Actually this thing exists too: mingw-w64-clang-x86_64-c3c
+> We'll see anyways.
