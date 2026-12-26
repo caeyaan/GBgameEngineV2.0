@@ -298,7 +298,7 @@ fn void init(char* name)
     rl::initAudioDevice();
 
     // default choices are made to avoid beginner headaches
-    rl::setExitKey(rl::Key.KEY_NULL);
+    rl::setExitKey(rl::Key.NULL);
     rl::setTargetFPS(60);
     running = true;
 }

@@ -6,7 +6,8 @@ TileMap tileLayer2 = tiles::DEFAULT_TILEMAP;
 
 fn void main()
 {
-    gb::window = { .width = 400, .height = 550 };
+    gb::window = { .width = 800, .height = 500 };
+    rl::setConfigFlags(ConfigFlags.WINDOW_RESIZABLE);
     gb::init("GB Game Engine v2.0 shocase");
     defer gb::close();
 
@@ -58,12 +59,12 @@ fn void main()
     {
         tileLayer2.update();
 
-        if (rl::isKeyPressed(rl::Key.KEY_F)) rl::toggleFullscreen();
+        if (rl::isKeyPressed(rl::Key.F)) rl::toggleFullscreen();
 
-        if (rl::isKeyDown(rl::Key.KEY_W)) bob.position.y -= 10;
-        if (rl::isKeyDown(rl::Key.KEY_A)) bob.position.x -= 10;
-        if (rl::isKeyDown(rl::Key.KEY_S)) bob.position.y += 10;
-        if (rl::isKeyDown(rl::Key.KEY_D)) bob.position.x += 10;
+        if (rl::isKeyDown(rl::Key.W)) bob.position.y -= 10;
+        if (rl::isKeyDown(rl::Key.A)) bob.position.x -= 10;
+        if (rl::isKeyDown(rl::Key.S)) bob.position.y += 10;
+        if (rl::isKeyDown(rl::Key.D)) bob.position.x += 10;
 
         if (bobFlipTimer.isOver())
         {
