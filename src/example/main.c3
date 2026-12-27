@@ -6,7 +6,7 @@ TileMap tileLayer2 = tiles::DEFAULT_TILEMAP;
 
 fn void main()
 {
-    gb::window = { .width = 800, .height = 500 };
+    gb::window = { .width = 1200, .height = 750 };
     rl::setConfigFlags(ConfigFlags.WINDOW_RESIZABLE);
     gb::init("GB Game Engine v2.0 shocase");
     defer gb::close();
