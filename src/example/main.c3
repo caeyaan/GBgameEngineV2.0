@@ -8,7 +8,7 @@ fn void main()
 {
     gb::window = { .width = 1200, .height = 750 };
     rl::setConfigFlags(ConfigFlags.WINDOW_RESIZABLE);
-    gb::init("GB Game Engine v2.0 shocase");
+    gb::init("GB Game Engine v2.0 showcase");
     defer gb::close();
 
     Music mainTheme = rl::loadMusicStream("assets/I AM Your Neighbor.mp3");

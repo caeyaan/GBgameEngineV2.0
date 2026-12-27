@@ -138,15 +138,10 @@ fn void AnimatedSprite.update(AnimatedSprite* s)
 
 fn Rectangle AnimatedSprite.getFrame(AnimatedSprite* s)
 {
-    int x = (int)s.anim.current % s.anim.framesPerRow
-        * (int)s.anim.realFrameSize.x;
-    int y = (int)s.anim.current / s.anim.framesPerRow
-        * (int)s.anim.realFrameSize.y;
+    int x = (int)s.anim.current % s.anim.framesPerRow * (int)s.anim.realFrameSize.x;
+    int y = (int)s.anim.current / s.anim.framesPerRow * (int)s.anim.realFrameSize.y;
 
-    return (Rectangle){
-        (float)x, (float)y, s.flip.x * s.anim.realFrameSize.x,
-        s.flip.y * s.anim.realFrameSize.y
-    };
+    return (Rectangle){ (float)x, (float)y, s.flip.x * s.anim.realFrameSize.x, s.flip.y * s.anim.realFrameSize.y };
 }
 
 fn void AnimatedSprite.draw(AnimatedSprite* s)
@@ -162,9 +157,7 @@ fn void AnimatedSprite.draw(AnimatedSprite* s)
             s.anim.realFrameSize.x * s.scale.x,
             s.anim.realFrameSize.y * s.scale.y
         },
-        (Vector2){
-            0, 0
-        }, // sprite anchor position (0,0 = top left) for drawing other pixels
+        (Vector2){ 0, 0 }, // sprite anchor position (0,0 = top left) for drawing other pixels
         s.rotation,
         s.tint
     );
@@ -309,6 +302,8 @@ fn void init(char* name)
 {
     rl::initWindow(window.width, window.height, name);
     rl::initAudioDevice();
+
+    rl::changeDirectory(rl::getApplicationDirectory());
 
     // default choices are made to avoid beginner headaches
     rl::setExitKey(rl::Key.NULL);

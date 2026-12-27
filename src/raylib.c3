@@ -328,11 +328,7 @@ alias AudioCallback = fn void(void* bufferData, uint frames);
 //////////////////////////////////////////////////////////////////////////////////////////
 ///
 
-extern fn void initWindow(
-    int width,
-    int height,
-    char* title
-) @cname("InitWindow");
+extern fn void initWindow(int width, int height, char* title) @cname("InitWindow");
 extern fn void closeWindow() @cname("CloseWindow");
 extern fn bool windowShouldClose() @cname("WindowShouldClose");
 extern fn bool isWindowReady() @cname("IsWindowReady");
@@ -351,21 +347,12 @@ extern fn void maximizeWindow() @cname("MaximizeWindow");
 extern fn void minimizeWindow() @cname("MinimizeWindow");
 extern fn void restoreWindow() @cname("RestoreWindow");
 extern fn void setWindowIcon(Image image) @cname("SetWindowIcon");
-extern fn void setWindowIcons(
-    Image* images,
-    int count
-) @cname("SetWindowIcons");
+extern fn void setWindowIcons(Image* images, int count) @cname("SetWindowIcons");
 extern fn void setWindowTitle(char* title) @cname("SetWindowTitle");
 extern fn void setWindowPosition(int x, int y) @cname("SetWindowPosition");
 extern fn void setWindowMonitor(int monitor) @cname("SetWindowMonitor");
-extern fn void setWindowMinSize(
-    int width,
-    int height
-) @cname("SetWindowMinSize");
-extern fn void setWindowMaxSize(
-    int width,
-    int height
-) @cname("SetWindowMaxSize");
+extern fn void setWindowMinSize(int width, int height) @cname("SetWindowMinSize");
+extern fn void setWindowMaxSize(int width, int height) @cname("SetWindowMaxSize");
 extern fn void setWindowSize(int width, int height) @cname("SetWindowSize");
 extern fn void setWindowOpacity(float opacity) @cname("SetWindowOpacity");
 extern fn void setWindowFocused() @cname("SetWindowFocused");
@@ -378,15 +365,9 @@ extern fn int getCurrentMonitor() @cname("GetCurrentMonitor");
 extern fn Vector2 getMonitorPosition(int monitor) @cname("GetMonitorPosition");
 extern fn int getMonitorWidth(int monitor) @cname("GetMonitorWidth");
 extern fn int getMonitorHeight(int monitor) @cname("GetMonitorHeight");
-extern fn int getMonitorPhysicalWidth(
-    int monitor
-) @cname("GetMonitorPhysicalWidth");
-extern fn int getMonitorPhysicalHeight(
-    int monitor
-) @cname("GetMonitorPhysicalHeight");
-extern fn int getMonitorRefreshRate(
-    int monitor
-) @cname("GetMonitorRefreshRate");
+extern fn int getMonitorPhysicalWidth(int monitor) @cname("GetMonitorPhysicalWidth");
+extern fn int getMonitorPhysicalHeight(int monitor) @cname("GetMonitorPhysicalHeight");
+extern fn int getMonitorRefreshRate(int monitor) @cname("GetMonitorRefreshRate");
 extern fn Vector2 getWindowPosition() @cname("GetWindowPosition");
 extern fn Vector2 getWindowScaleDPI() @cname("GetWindowScaleDPI");
 extern fn void setClipboardText(char* text) @cname("SetClipboardText");
@@ -407,100 +388,34 @@ extern fn void beginMode2D(Camera2D camera) @cname("BeginMode2D");
 extern fn void endMode2D() @cname("EndMode2D");
 extern fn void beginMode3D(Camera3D camera) @cname("BeginMode3D");
 extern fn void endMode3D() @cname("EndMode3D");
-extern fn void beginTextureMode(
-    RenderTexture2D target
-) @cname("BeginTextureMode");
+extern fn void beginTextureMode(RenderTexture2D target) @cname("BeginTextureMode");
 extern fn void endTextureMode() @cname("EndTextureMode");
 extern fn void beginShaderMode(Shader shader) @cname("BeginShaderMode");
 extern fn void endShaderMode() @cname("EndShaderMode");
 extern fn void beginBlendMode(int mode) @cname("BeginBlendMode");
 extern fn void endBlendMode() @cname("EndBlendMode");
-extern fn void beginScissorMode(
-    int x,
-    int y,
-    int width,
-    int height
-) @cname("BeginScissorMode");
+extern fn void beginScissorMode(int x, int y, int width, int height) @cname("BeginScissorMode");
 extern fn void endScissorMode() @cname("EndScissorMode");
-extern fn void beginVrStereoMode(
-    VrStereoConfig config
-) @cname("BeginVrStereoMode");
+extern fn void beginVrStereoMode(VrStereoConfig config) @cname("BeginVrStereoMode");
 extern fn void endVrStereoMode() @cname("EndVrStereoMode");
-extern fn VrStereoConfig loadVrStereoConfig(
-    VrDeviceInfo device
-) @cname("LoadVrStereoConfig");
-extern fn void unloadVrStereoConfig(
-    VrStereoConfig config
-) @cname("UnloadVrStereoConfig");
-extern fn Shader loadShader(
-    char* vsFileName,
-    char* fsFileName
-) @cname("LoadShader");
-extern fn Shader loadShaderFromMemory(
-    char* vsCode,
-    char* fsCode
-) @cname("LoadShaderFromMemory");
+extern fn VrStereoConfig loadVrStereoConfig(VrDeviceInfo device) @cname("LoadVrStereoConfig");
+extern fn void unloadVrStereoConfig(VrStereoConfig config) @cname("UnloadVrStereoConfig");
+extern fn Shader loadShader(char* vsFileName, char* fsFileName) @cname("LoadShader");
+extern fn Shader loadShaderFromMemory(char* vsCode, char* fsCode) @cname("LoadShaderFromMemory");
 extern fn bool isShaderValid(Shader shader) @cname("IsShaderValid");
-extern fn int getShaderLocation(
-    Shader shader,
-    char* uniformName
-) @cname("GetShaderLocation");
-extern fn int getShaderLocationAttrib(
-    Shader shader,
-    char* attribName
-) @cname("GetShaderLocationAttrib");
-extern fn void setShaderValue(
-    Shader shader,
-    int locIndex,
-    void* value,
-    int uniformType
-) @cname("SetShaderValue");
-extern fn void setShaderValueV(
-    Shader shader,
-    int locIndex,
-    void* value,
-    int uniformType,
-    int count
-) @cname("SetShaderValueV");
-extern fn void setShaderValueMatrix(
-    Shader shader,
-    int locIndex,
-    Matrix mat
-) @cname("SetShaderValueMatrix");
-extern fn void setShaderValueTexture(
-    Shader shader,
-    int locIndex,
-    Texture2D texture
-) @cname("SetShaderValueTexture");
+extern fn int getShaderLocation(Shader shader, char* uniformName) @cname("GetShaderLocation");
+extern fn int getShaderLocationAttrib(Shader shader, char* attribName) @cname("GetShaderLocationAttrib");
+extern fn void setShaderValue(Shader shader, int locIndex, void* value, int uniformType) @cname("SetShaderValue");
+extern fn void setShaderValueV(Shader shader, int locIndex, void* value, int uniformType, int count) @cname("SetShaderValueV");
+extern fn void setShaderValueMatrix(Shader shader, int locIndex, Matrix mat) @cname("SetShaderValueMatrix");
+extern fn void setShaderValueTexture(Shader shader, int locIndex, Texture2D texture) @cname("SetShaderValueTexture");
 extern fn void unloadShader(Shader shader) @cname("UnloadShader");
-extern fn Ray getScreenToWorldRay(
-    Vector2 position,
-    Camera camera
-) @cname("GetScreenToWorldRay");
-extern fn Ray getScreenToWorldRayEx(
-    Vector2 position,
-    Camera camera,
-    int width,
-    int height
-) @cname("GetScreenToWorldRayEx");
-extern fn Vector2 getWorldToScreen(
-    Vector3 position,
-    Camera camera
-) @cname("GetWorldToScreen");
-extern fn Vector2 getWorldToScreenEx(
-    Vector3 position,
-    Camera camera,
-    int width,
-    int height
-) @cname("GetWorldToScreenEx");
-extern fn Vector2 getWorldToScreen2D(
-    Vector2 position,
-    Camera2D camera
-) @cname("GetWorldToScreen2D");
-extern fn Vector2 getScreenToWorld2D(
-    Vector2 position,
-    Camera2D camera
-) @cname("GetScreenToWorld2D");
+extern fn Ray getScreenToWorldRay(Vector2 position, Camera camera) @cname("GetScreenToWorldRay");
+extern fn Ray getScreenToWorldRayEx(Vector2 position, Camera camera, int width, int height) @cname("GetScreenToWorldRayEx");
+extern fn Vector2 getWorldToScreen(Vector3 position, Camera camera) @cname("GetWorldToScreen");
+extern fn Vector2 getWorldToScreenEx(Vector3 position, Camera camera, int width, int height) @cname("GetWorldToScreenEx");
+extern fn Vector2 getWorldToScreen2D(Vector2 position, Camera2D camera) @cname("GetWorldToScreen2D");
+extern fn Vector2 getScreenToWorld2D(Vector2 position, Camera2D camera) @cname("GetScreenToWorld2D");
 extern fn Matrix getCameraMatrix(Camera camera) @cname("GetCameraMatrix");
 extern fn Matrix getCameraMatrix2D(Camera2D camera) @cname("GetCameraMatrix2D");
 extern fn void setTargetFPS(int fps) @cname("SetTargetFPS");
@@ -512,9 +427,7 @@ extern fn void pollInputEvents() @cname("PollInputEvents");
 extern fn void waitTime(double seconds) @cname("WaitTime");
 extern fn void setRandomSeed(uint seed) @cname("SetRandomSeed");
 extern fn int getRandomValue(int min, int max) @cname("GetRandomValue");
-extern fn void unloadRandomSequence(
-    int* sequence
-) @cname("UnloadRandomSequence");
+extern fn void unloadRandomSequence(int* sequence) @cname("UnloadRandomSequence");
 extern fn void takeScreenshot(char* fileName) @cname("TakeScreenshot");
 extern fn void setConfigFlags(uint flags) @cname("SetConfigFlags");
 extern fn void openURL(char* url) @cname("OpenURL");
@@ -523,104 +436,56 @@ extern fn void traceLog(int logLevel, char* text, ...) @cname("TraceLog");
 //extern fn void setTraceLogCallback(TraceLogCallback callback) @cname("SetTraceLogCallback");
 extern fn void memFree(void* ptr) @cname("MemFree");
 extern fn void unloadFileData(char* data) @cname("UnloadFileData");
-extern fn bool saveFileData(
-    char* fileName,
-    void* data,
-    int dataSize
-) @cname("SaveFileData");
-extern fn bool exportDataAsCode(
-    char* data,
-    int dataSize,
-    char* fileName
-) @cname("ExportDataAsCode");
+extern fn bool saveFileData(char* fileName, void* data, int dataSize) @cname("SaveFileData");
+extern fn bool exportDataAsCode(char* data, int dataSize, char* fileName) @cname("ExportDataAsCode");
 extern fn void unloadFileText(char* text) @cname("UnloadFileText");
 extern fn bool saveFileText(char* fileName, char* text) @cname("SaveFileText");
-extern fn void setLoadFileDataCallback(
-    LoadFileDataCallback callback
-) @cname("SetLoadFileDataCallback");
-extern fn void setSaveFileDataCallback(
-    SaveFileDataCallback callback
-) @cname("SetSaveFileDataCallback");
-extern fn void setLoadFileTextCallback(
-    LoadFileTextCallback callback
-) @cname("SetLoadFileTextCallback");
-extern fn void setSaveFileTextCallback(
-    SaveFileTextCallback callback
-) @cname("SetSaveFileTextCallback");
+extern fn void setLoadFileDataCallback(LoadFileDataCallback callback) @cname("SetLoadFileDataCallback");
+extern fn void setSaveFileDataCallback(SaveFileDataCallback callback) @cname("SetSaveFileDataCallback");
+extern fn void setLoadFileTextCallback(LoadFileTextCallback callback) @cname("SetLoadFileTextCallback");
+extern fn void setSaveFileTextCallback(SaveFileTextCallback callback) @cname("SetSaveFileTextCallback");
 extern fn int fileRename(char* fileName, char* fileRename) @cname("FileRename");
 extern fn int fileRemove(char* fileName) @cname("FileRemove");
 extern fn int fileCopy(char* srcPath, char* dstPath) @cname("FileCopy");
 extern fn int fileMove(char* srcPath, char* dstPath) @cname("FileMove");
-extern fn int fileTextReplace(
-    char* fileName,
-    char* search,
-    char* replacement
-) @cname("FileTextReplace");
-extern fn int fileTextFindIndex(
-    char* fileName,
-    char* search
-) @cname("FileTextFindIndex");
+extern fn int fileTextReplace(char* fileName, char* search, char* replacement) @cname("FileTextReplace");
+extern fn int fileTextFindIndex(char* fileName, char* search) @cname("FileTextFindIndex");
 extern fn bool fileExists(char* fileName) @cname("FileExists");
 extern fn bool directoryExists(char* dirPath) @cname("DirectoryExists");
-extern fn bool isFileExtension(
-    char* fileName,
-    char* ext
-) @cname("IsFileExtension");
+extern fn bool isFileExtension(char* fileName, char* ext) @cname("IsFileExtension");
 extern fn bool isFileHidden(char* filePath) @cname("IsFileHidden");
 extern fn int getFileLength(char* fileName) @cname("GetFileLength");
 extern fn long getFileModTime(char* fileName) @cname("GetFileModTime");
+extern fn char* getFileExtension(char* fileName) @cname("GetFileExtension");
+extern fn char* getFileName(char* filePath) @cname("GetFileName");
+extern fn char* getFileNameWithoutExt(char* filePath) @cname("GetFileNameWithoutExt");
+extern fn char* getDirectoryPath(char* filePath) @cname("GetDirectoryPath");
+extern fn char* getPrevDirectoryPath(char* dirPath) @cname("GetPrevDirectoryPath");
+extern fn char* getWorkingDirectory() @cname("GetWorkingDirectory");
+extern fn char* getApplicationDirectory() @cname("GetApplicationDirectory");
 extern fn int makeDirectory(char* dirPath) @cname("MakeDirectory");
 extern fn int changeDirectory(char* dirPath) @cname("ChangeDirectory");
 extern fn bool isPathFile(char* path) @cname("IsPathFile");
 extern fn bool isPathDirectory(char* path) @cname("IsPathDirectory");
 extern fn bool isPathAbsolute(char* path) @cname("IsPathAbsolute");
 extern fn bool isFileNameValid(char* fileName) @cname("IsFileNameValid");
-extern fn FilePathList loadDirectoryFiles(
-    char* dirPath
-) @cname("LoadDirectoryFiles");
-extern fn FilePathList loadDirectoryFilesEx(
-    char* basePath,
-    char* filter,
-    bool scanSubdirs
-) @cname("LoadDirectoryFilesEx");
-extern fn void unloadDirectoryFiles(
-    FilePathList files
-) @cname("UnloadDirectoryFiles");
+extern fn FilePathList loadDirectoryFiles(char* dirPath) @cname("LoadDirectoryFiles");
+extern fn FilePathList loadDirectoryFilesEx(char* basePath, char* filter, bool scanSubdirs) @cname("LoadDirectoryFilesEx");
+extern fn void unloadDirectoryFiles(FilePathList files) @cname("UnloadDirectoryFiles");
 extern fn bool isFileDropped() @cname("IsFileDropped");
 extern fn FilePathList loadDroppedFiles() @cname("LoadDroppedFiles");
-extern fn void unloadDroppedFiles(
-    FilePathList files
-) @cname("UnloadDroppedFiles");
-extern fn uint getDirectoryFileCount(
-    char* dirPath
-) @cname("GetDirectoryFileCount");
-extern fn uint getDirectoryFileCountEx(
-    char* basePath,
-    char* filter,
-    bool scanSubdirs
-) @cname("GetDirectoryFileCountEx");
+extern fn void unloadDroppedFiles(FilePathList files) @cname("UnloadDroppedFiles");
+extern fn uint getDirectoryFileCount(char* dirPath) @cname("GetDirectoryFileCount");
+extern fn uint getDirectoryFileCountEx(char* basePath, char* filter, bool scanSubdirs) @cname("GetDirectoryFileCountEx");
 extern fn uint computeCRC32(char* data, int dataSize) @cname("ComputeCRC32");
-extern fn AutomationEventList loadAutomationEventList(
-    char* fileName
-) @cname("LoadAutomationEventList");
-extern fn void unloadAutomationEventList(
-    AutomationEventList list
-) @cname("UnloadAutomationEventList");
-extern fn bool exportAutomationEventList(
-    AutomationEventList list,
-    char* fileName
-) @cname("ExportAutomationEventList");
-extern fn void setAutomationEventList(
-    AutomationEventList* list
-) @cname("SetAutomationEventList");
-extern fn void setAutomationEventBaseFrame(
-    int frame
-) @cname("SetAutomationEventBaseFrame");
+extern fn AutomationEventList loadAutomationEventList(char* fileName) @cname("LoadAutomationEventList");
+extern fn void unloadAutomationEventList(AutomationEventList list) @cname("UnloadAutomationEventList");
+extern fn bool exportAutomationEventList(AutomationEventList list, char* fileName) @cname("ExportAutomationEventList");
+extern fn void setAutomationEventList(AutomationEventList* list) @cname("SetAutomationEventList");
+extern fn void setAutomationEventBaseFrame(int frame) @cname("SetAutomationEventBaseFrame");
 extern fn void startAutomationEventRecording() @cname("StartAutomationEventRecording");
 extern fn void stopAutomationEventRecording() @cname("StopAutomationEventRecording");
-extern fn void playAutomationEvent(
-    AutomationEvent event
-) @cname("PlayAutomationEvent");
+extern fn void playAutomationEvent(AutomationEvent event) @cname("PlayAutomationEvent");
 extern fn bool isKeyPressed(int key) @cname("IsKeyPressed");
 extern fn bool isKeyPressedRepeat(int key) @cname("IsKeyPressedRepeat");
 extern fn bool isKeyDown(int key) @cname("IsKeyDown");
@@ -630,54 +495,26 @@ extern fn int getKeyPressed() @cname("GetKeyPressed");
 extern fn int getCharPressed() @cname("GetCharPressed");
 extern fn void setExitKey(int key) @cname("SetExitKey");
 extern fn bool isGamepadAvailable(int gamepad) @cname("IsGamepadAvailable");
-extern fn bool isGamepadButtonPressed(
-    int gamepad,
-    int button
-) @cname("IsGamepadButtonPressed");
-extern fn bool isGamepadButtonDown(
-    int gamepad,
-    int button
-) @cname("IsGamepadButtonDown");
-extern fn bool isGamepadButtonReleased(
-    int gamepad,
-    int button
-) @cname("IsGamepadButtonReleased");
-extern fn bool isGamepadButtonUp(
-    int gamepad,
-    int button
-) @cname("IsGamepadButtonUp");
+extern fn bool isGamepadButtonPressed(int gamepad, int button) @cname("IsGamepadButtonPressed");
+extern fn bool isGamepadButtonDown(int gamepad, int button) @cname("IsGamepadButtonDown");
+extern fn bool isGamepadButtonReleased(int gamepad, int button) @cname("IsGamepadButtonReleased");
+extern fn bool isGamepadButtonUp(int gamepad, int button) @cname("IsGamepadButtonUp");
 extern fn int getGamepadButtonPressed() @cname("GetGamepadButtonPressed");
 extern fn int getGamepadAxisCount(int gamepad) @cname("GetGamepadAxisCount");
-extern fn float getGamepadAxisMovement(
-    int gamepad,
-    int axis
-) @cname("GetGamepadAxisMovement");
+extern fn float getGamepadAxisMovement(int gamepad, int axis) @cname("GetGamepadAxisMovement");
 extern fn int setGamepadMappings(char* mappings) @cname("SetGamepadMappings");
-extern fn void setGamepadVibration(
-    int gamepad,
-    float leftMotor,
-    float rightMotor,
-    float duration
-) @cname("SetGamepadVibration");
+extern fn void setGamepadVibration(int gamepad, float leftMotor, float rightMotor, float duration) @cname("SetGamepadVibration");
 extern fn bool isMouseButtonPressed(int button) @cname("IsMouseButtonPressed");
 extern fn bool isMouseButtonDown(int button) @cname("IsMouseButtonDown");
-extern fn bool isMouseButtonReleased(
-    int button
-) @cname("IsMouseButtonReleased");
+extern fn bool isMouseButtonReleased(int button) @cname("IsMouseButtonReleased");
 extern fn bool isMouseButtonUp(int button) @cname("IsMouseButtonUp");
 extern fn int getMouseX() @cname("GetMouseX");
 extern fn int getMouseY() @cname("GetMouseY");
 extern fn Vector2 getMousePosition() @cname("GetMousePosition");
 extern fn Vector2 getMouseDelta() @cname("GetMouseDelta");
 extern fn void setMousePosition(int x, int y) @cname("SetMousePosition");
-extern fn void setMouseOffset(
-    int offsetX,
-    int offsetY
-) @cname("SetMouseOffset");
-extern fn void setMouseScale(
-    float scaleX,
-    float scaleY
-) @cname("SetMouseScale");
+extern fn void setMouseOffset(int offsetX, int offsetY) @cname("SetMouseOffset");
+extern fn void setMouseScale(float scaleX, float scaleY) @cname("SetMouseScale");
 extern fn float getMouseWheelMove() @cname("GetMouseWheelMove");
 extern fn Vector2 getMouseWheelMoveV() @cname("GetMouseWheelMoveV");
 extern fn void setMouseCursor(int cursor) @cname("SetMouseCursor");
@@ -695,162 +532,35 @@ extern fn float getGestureDragAngle() @cname("GetGestureDragAngle");
 extern fn Vector2 getGesturePinchVector() @cname("GetGesturePinchVector");
 extern fn float getGesturePinchAngle() @cname("GetGesturePinchAngle");
 extern fn void updateCamera(Camera* camera, int mode) @cname("UpdateCamera");
-extern fn void updateCameraPro(
-    Camera* camera,
-    Vector3 movement,
-    Vector3 rotation,
-    float zoom
-) @cname("UpdateCameraPro");
-extern fn void setShapesTexture(
-    Texture2D texture,
-    Rectangle rec
-) @cname("SetShapesTexture");
+extern fn void updateCameraPro(Camera* camera, Vector3 movement, Vector3 rotation, float zoom) @cname("UpdateCameraPro");
+extern fn void setShapesTexture(Texture2D texture, Rectangle rec) @cname("SetShapesTexture");
 extern fn Texture2D getShapesTexture() @cname("GetShapesTexture");
 extern fn Rectangle getShapesTextureRectangle() @cname("GetShapesTextureRectangle");
 extern fn void drawPixel(int posX, int posY, Color color) @cname("DrawPixel");
 extern fn void drawPixelV(Vector2 position, Color color) @cname("DrawPixelV");
-extern fn void drawLine(
-    int startPosX,
-    int startPosY,
-    int endPosX,
-    int endPosY,
-    Color color
-) @cname("DrawLine");
-extern fn void drawLineV(
-    Vector2 startPos,
-    Vector2 endPos,
-    Color color
-) @cname("DrawLineV");
-extern fn void drawLineEx(
-    Vector2 startPos,
-    Vector2 endPos,
-    float thick,
-    Color color
-) @cname("DrawLineEx");
-extern fn void drawLineStrip(
-    Vector2* points,
-    int pointCount,
-    Color color
-) @cname("DrawLineStrip");
-extern fn void drawLineBezier(
-    Vector2 startPos,
-    Vector2 endPos,
-    float thick,
-    Color color
-) @cname("DrawLineBezier");
-extern fn void drawLineDashed(
-    Vector2 startPos,
-    Vector2 endPos,
-    int dashSize,
-    int spaceSize,
-    Color color
-) @cname("DrawLineDashed");
-extern fn void drawTriangle(
-    Vector2 v1,
-    Vector2 v2,
-    Vector2 v3,
-    Color color
-) @cname("DrawTriangle");
-extern fn void drawTriangleGradient(
-    Vector2 v1,
-    Vector2 v2,
-    Vector2 v3,
-    Color c1,
-    Color c2,
-    Color c3
-) @cname("DrawTriangleGradient");
-extern fn void drawTriangleLines(
-    Vector2 v1,
-    Vector2 v2,
-    Vector2 v3,
-    Color color
-) @cname("DrawTriangleLines");
-extern fn void drawTriangleLinesEx(
-    Vector2 v1,
-    Vector2 v2,
-    Vector2 v3,
-    float thick,
-    Color color
-) @cname("DrawTriangleLinesEx");
-extern fn void drawTriangleFan(
-    Vector2* points,
-    int pointCount,
-    Color color
-) @cname("DrawTriangleFan");
-extern fn void drawTriangleStrip(
-    Vector2* points,
-    int pointCount,
-    Color color
-) @cname("DrawTriangleStrip");
-extern fn void drawRectangle(
-    int posX,
-    int posY,
-    int width,
-    int height,
-    Color color
-) @cname("DrawRectangle");
-extern fn void drawRectangleV(
-    Vector2 position,
-    Vector2 size,
-    Color color
-) @cname("DrawRectangleV");
-extern fn void drawRectangleRec(
-    Rectangle rec,
-    Color color
-) @cname("DrawRectangleRec");
-extern fn void drawRectanglePro(
-    Rectangle rec,
-    Vector2 origin,
-    float rotation,
-    Color color
-) @cname("DrawRectanglePro");
-extern fn void drawRectangleGradientV(
-    int posX,
-    int posY,
-    int width,
-    int height,
-    Color top,
-    Color bottom
-) @cname("DrawRectangleGradientV");
-extern fn void drawRectangleGradientH(
-    int posX,
-    int posY,
-    int width,
-    int height,
-    Color left,
-    Color right
-) @cname("DrawRectangleGradientH");
-extern fn void drawRectangleGradientEx(
-    Rectangle rec,
-    Color col1,
-    Color col2,
-    Color col3,
-    Color col4
-) @cname("DrawRectangleGradientEx");
-extern fn void drawRectangleLines(
-    int posX,
-    int posY,
-    int width,
-    int height,
-    Color color
-) @cname("DrawRectangleLines");
-extern fn void drawRectangleLinesEx(
-    Rectangle rec,
-    float thick,
-    Color color
-) @cname("DrawRectangleLinesEx");
-extern fn void drawRectangleRounded(
-    Rectangle rec,
-    float roundness,
-    int segments,
-    Color color
-) @cname("DrawRectangleRounded");
-extern fn void drawRectangleRoundedLines(
-    Rectangle rec,
-    float roundness,
-    int segments,
-    Color color
-) @cname("DrawRectangleRoundedLines");
+extern fn void drawLine(int startPosX, int startPosY, int endPosX, int endPosY, Color color) @cname("DrawLine");
+extern fn void drawLineV(Vector2 startPos, Vector2 endPos, Color color) @cname("DrawLineV");
+extern fn void drawLineEx(Vector2 startPos, Vector2 endPos, float thick, Color color) @cname("DrawLineEx");
+extern fn void drawLineStrip(Vector2* points, int pointCount, Color color) @cname("DrawLineStrip");
+extern fn void drawLineBezier(Vector2 startPos, Vector2 endPos, float thick, Color color) @cname("DrawLineBezier");
+extern fn void drawLineDashed(Vector2 startPos, Vector2 endPos, int dashSize, int spaceSize, Color color) @cname("DrawLineDashed");
+extern fn void drawTriangle(Vector2 v1, Vector2 v2, Vector2 v3, Color color) @cname("DrawTriangle");
+extern fn void drawTriangleGradient(Vector2 v1, Vector2 v2, Vector2 v3, Color c1, Color c2, Color c3) @cname("DrawTriangleGradient");
+extern fn void drawTriangleLines(Vector2 v1, Vector2 v2, Vector2 v3, Color color) @cname("DrawTriangleLines");
+extern fn void drawTriangleLinesEx(Vector2 v1, Vector2 v2, Vector2 v3, float thick, Color color) @cname("DrawTriangleLinesEx");
+extern fn void drawTriangleFan(Vector2* points, int pointCount, Color color) @cname("DrawTriangleFan");
+extern fn void drawTriangleStrip(Vector2* points, int pointCount, Color color) @cname("DrawTriangleStrip");
+extern fn void drawRectangle(int posX, int posY, int width, int height, Color color) @cname("DrawRectangle");
+extern fn void drawRectangleV(Vector2 position, Vector2 size, Color color) @cname("DrawRectangleV");
+extern fn void drawRectangleRec(Rectangle rec, Color color) @cname("DrawRectangleRec");
+extern fn void drawRectanglePro(Rectangle rec, Vector2 origin, float rotation, Color color) @cname("DrawRectanglePro");
+extern fn void drawRectangleGradientV(int posX, int posY, int width, int height, Color top, Color bottom) @cname("DrawRectangleGradientV");
+extern fn void drawRectangleGradientH(int posX, int posY, int width, int height, Color left, Color right) @cname("DrawRectangleGradientH");
+extern fn void drawRectangleGradientEx(Rectangle rec, Color col1, Color col2, Color col3, Color col4) @cname("DrawRectangleGradientEx");
+extern fn void drawRectangleLines(int posX, int posY, int width, int height, Color color) @cname("DrawRectangleLines");
+extern fn void drawRectangleLinesEx(Rectangle rec, float thick, Color color) @cname("DrawRectangleLinesEx");
+extern fn void drawRectangleRounded(Rectangle rec, float roundness, int segments, Color color) @cname("DrawRectangleRounded");
+extern fn void drawRectangleRoundedLines(Rectangle rec, float roundness, int segments, Color color) @cname("DrawRectangleRoundedLines");
 extern fn void drawRectangleRoundedLinesEx(
     Rectangle rec,
     float roundness,
@@ -858,53 +568,13 @@ extern fn void drawRectangleRoundedLinesEx(
     float thick,
     Color color
 ) @cname("DrawRectangleRoundedLinesEx");
-extern fn void drawPoly(
-    Vector2 center,
-    int sides,
-    float radius,
-    float rotation,
-    Color color
-) @cname("DrawPoly");
-extern fn void drawPolyLines(
-    Vector2 center,
-    int sides,
-    float radius,
-    float rotation,
-    Color color
-) @cname("DrawPolyLines");
-extern fn void drawPolyLinesEx(
-    Vector2 center,
-    int sides,
-    float radius,
-    float rotation,
-    float thick,
-    Color color
-) @cname("DrawPolyLinesEx");
-extern fn void drawCircle(
-    int centerX,
-    int centerY,
-    float radius,
-    Color color
-) @cname("DrawCircle");
-extern fn void drawCircleV(
-    Vector2 center,
-    float radius,
-    Color color
-) @cname("DrawCircleV");
-extern fn void drawCircleGradient(
-    Vector2 center,
-    float radius,
-    Color inner,
-    Color outer
-) @cname("DrawCircleGradient");
-extern fn void drawCircleSector(
-    Vector2 center,
-    float radius,
-    float startAngle,
-    float endAngle,
-    int segments,
-    Color color
-) @cname("DrawCircleSector");
+extern fn void drawPoly(Vector2 center, int sides, float radius, float rotation, Color color) @cname("DrawPoly");
+extern fn void drawPolyLines(Vector2 center, int sides, float radius, float rotation, Color color) @cname("DrawPolyLines");
+extern fn void drawPolyLinesEx(Vector2 center, int sides, float radius, float rotation, float thick, Color color) @cname("DrawPolyLinesEx");
+extern fn void drawCircle(int centerX, int centerY, float radius, Color color) @cname("DrawCircle");
+extern fn void drawCircleV(Vector2 center, float radius, Color color) @cname("DrawCircleV");
+extern fn void drawCircleGradient(Vector2 center, float radius, Color inner, Color outer) @cname("DrawCircleGradient");
+extern fn void drawCircleSector(Vector2 center, float radius, float startAngle, float endAngle, int segments, Color color) @cname("DrawCircleSector");
 extern fn void drawCircleSectorLines(
     Vector2 center,
     float radius,
@@ -922,56 +592,14 @@ extern fn void drawCircleSectorLinesEx(
     float thick,
     Color color
 ) @cname("DrawCircleSectorLinesEx");
-extern fn void drawCircleLines(
-    int centerX,
-    int centerY,
-    float radius,
-    Color color
-) @cname("DrawCircleLines");
-extern fn void drawCircleLinesV(
-    Vector2 center,
-    float radius,
-    Color color
-) @cname("DrawCircleLinesV");
-extern fn void drawCircleLinesEx(
-    Vector2 center,
-    float radius,
-    float thick,
-    Color color
-) @cname("DrawCircleLinesEx");
-extern fn void drawEllipse(
-    int centerX,
-    int centerY,
-    float radiusH,
-    float radiusV,
-    Color color
-) @cname("DrawEllipse");
-extern fn void drawEllipseV(
-    Vector2 center,
-    float radiusH,
-    float radiusV,
-    Color color
-) @cname("DrawEllipseV");
-extern fn void drawEllipseLines(
-    int centerX,
-    int centerY,
-    float radiusH,
-    float radiusV,
-    Color color
-) @cname("DrawEllipseLines");
-extern fn void drawEllipseLinesV(
-    Vector2 center,
-    float radiusH,
-    float radiusV,
-    Color color
-) @cname("DrawEllipseLinesV");
-extern fn void drawEllipseLinesEx(
-    Vector2 center,
-    float radiusH,
-    float radiusV,
-    float thick,
-    Color color
-) @cname("DrawEllipseLinesEx");
+extern fn void drawCircleLines(int centerX, int centerY, float radius, Color color) @cname("DrawCircleLines");
+extern fn void drawCircleLinesV(Vector2 center, float radius, Color color) @cname("DrawCircleLinesV");
+extern fn void drawCircleLinesEx(Vector2 center, float radius, float thick, Color color) @cname("DrawCircleLinesEx");
+extern fn void drawEllipse(int centerX, int centerY, float radiusH, float radiusV, Color color) @cname("DrawEllipse");
+extern fn void drawEllipseV(Vector2 center, float radiusH, float radiusV, Color color) @cname("DrawEllipseV");
+extern fn void drawEllipseLines(int centerX, int centerY, float radiusH, float radiusV, Color color) @cname("DrawEllipseLines");
+extern fn void drawEllipseLinesV(Vector2 center, float radiusH, float radiusV, Color color) @cname("DrawEllipseLinesV");
+extern fn void drawEllipseLinesEx(Vector2 center, float radiusH, float radiusV, float thick, Color color) @cname("DrawEllipseLinesEx");
 extern fn void drawRing(
     Vector2 center,
     float innerRadius,
@@ -1000,50 +628,13 @@ extern fn void drawRingLinesEx(
     float thick,
     Color color
 ) @cname("DrawRingLinesEx");
-extern fn void drawSplineLinear(
-    Vector2* points,
-    int pointCount,
-    float thick,
-    Color color
-) @cname("DrawSplineLinear");
-extern fn void drawSplineBasis(
-    Vector2* points,
-    int pointCount,
-    float thick,
-    Color color
-) @cname("DrawSplineBasis");
-extern fn void drawSplineCatmullRom(
-    Vector2* points,
-    int pointCount,
-    float thick,
-    Color color
-) @cname("DrawSplineCatmullRom");
-extern fn void drawSplineBezierQuadratic(
-    Vector2* points,
-    int pointCount,
-    float thick,
-    Color color
-) @cname("DrawSplineBezierQuadratic");
-extern fn void drawSplineBezierCubic(
-    Vector2* points,
-    int pointCount,
-    float thick,
-    Color color
-) @cname("DrawSplineBezierCubic");
-extern fn void drawSplineSegmentLinear(
-    Vector2 p1,
-    Vector2 p2,
-    float thick,
-    Color color
-) @cname("DrawSplineSegmentLinear");
-extern fn void drawSplineSegmentBasis(
-    Vector2 p1,
-    Vector2 p2,
-    Vector2 p3,
-    Vector2 p4,
-    float thick,
-    Color color
-) @cname("DrawSplineSegmentBasis");
+extern fn void drawSplineLinear(Vector2* points, int pointCount, float thick, Color color) @cname("DrawSplineLinear");
+extern fn void drawSplineBasis(Vector2* points, int pointCount, float thick, Color color) @cname("DrawSplineBasis");
+extern fn void drawSplineCatmullRom(Vector2* points, int pointCount, float thick, Color color) @cname("DrawSplineCatmullRom");
+extern fn void drawSplineBezierQuadratic(Vector2* points, int pointCount, float thick, Color color) @cname("DrawSplineBezierQuadratic");
+extern fn void drawSplineBezierCubic(Vector2* points, int pointCount, float thick, Color color) @cname("DrawSplineBezierCubic");
+extern fn void drawSplineSegmentLinear(Vector2 p1, Vector2 p2, float thick, Color color) @cname("DrawSplineSegmentLinear");
+extern fn void drawSplineSegmentBasis(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float thick, Color color) @cname("DrawSplineSegmentBasis");
 extern fn void drawSplineSegmentCatmullRom(
     Vector2 p1,
     Vector2 p2,
@@ -1067,85 +658,20 @@ extern fn void drawSplineSegmentBezierCubic(
     float thick,
     Color color
 ) @cname("DrawSplineSegmentBezierCubic");
-extern fn Vector2 getSplinePointLinear(
-    Vector2 startPos,
-    Vector2 endPos,
-    float t
-) @cname("GetSplinePointLinear");
-extern fn Vector2 getSplinePointBasis(
-    Vector2 p1,
-    Vector2 p2,
-    Vector2 p3,
-    Vector2 p4,
-    float t
-) @cname("GetSplinePointBasis");
-extern fn Vector2 getSplinePointCatmullRom(
-    Vector2 p1,
-    Vector2 p2,
-    Vector2 p3,
-    Vector2 p4,
-    float t
-) @cname("GetSplinePointCatmullRom");
-extern fn Vector2 getSplinePointBezierQuadratic(
-    Vector2 p1,
-    Vector2 c2,
-    Vector2 p3,
-    float t
-) @cname("GetSplinePointBezierQuadratic");
-extern fn Vector2 getSplinePointBezierCubic(
-    Vector2 p1,
-    Vector2 c2,
-    Vector2 c3,
-    Vector2 p4,
-    float t
-) @cname("GetSplinePointBezierCubic");
-extern fn bool checkCollisionRecs(
-    Rectangle rec1,
-    Rectangle rec2
-) @cname("CheckCollisionRecs");
-extern fn bool checkCollisionCircles(
-    Vector2 center1,
-    float radius1,
-    Vector2 center2,
-    float radius2
-) @cname("CheckCollisionCircles");
-extern fn bool checkCollisionCircleRec(
-    Vector2 center,
-    float radius,
-    Rectangle rec
-) @cname("CheckCollisionCircleRec");
-extern fn bool checkCollisionCircleLine(
-    Vector2 center,
-    float radius,
-    Vector2 p1,
-    Vector2 p2
-) @cname("CheckCollisionCircleLine");
-extern fn bool checkCollisionPointRec(
-    Vector2 point,
-    Rectangle rec
-) @cname("CheckCollisionPointRec");
-extern fn bool checkCollisionPointCircle(
-    Vector2 point,
-    Vector2 center,
-    float radius
-) @cname("CheckCollisionPointCircle");
-extern fn bool checkCollisionPointTriangle(
-    Vector2 point,
-    Vector2 p1,
-    Vector2 p2,
-    Vector2 p3
-) @cname("CheckCollisionPointTriangle");
-extern fn bool checkCollisionPointLine(
-    Vector2 point,
-    Vector2 p1,
-    Vector2 p2,
-    int threshold
-) @cname("CheckCollisionPointLine");
-extern fn bool checkCollisionPointPoly(
-    Vector2 point,
-    Vector2* points,
-    int pointCount
-) @cname("CheckCollisionPointPoly");
+extern fn Vector2 getSplinePointLinear(Vector2 startPos, Vector2 endPos, float t) @cname("GetSplinePointLinear");
+extern fn Vector2 getSplinePointBasis(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float t) @cname("GetSplinePointBasis");
+extern fn Vector2 getSplinePointCatmullRom(Vector2 p1, Vector2 p2, Vector2 p3, Vector2 p4, float t) @cname("GetSplinePointCatmullRom");
+extern fn Vector2 getSplinePointBezierQuadratic(Vector2 p1, Vector2 c2, Vector2 p3, float t) @cname("GetSplinePointBezierQuadratic");
+extern fn Vector2 getSplinePointBezierCubic(Vector2 p1, Vector2 c2, Vector2 c3, Vector2 p4, float t) @cname("GetSplinePointBezierCubic");
+extern fn bool checkCollisionRecs(Rectangle rec1, Rectangle rec2) @cname("CheckCollisionRecs");
+extern fn bool checkCollisionCircles(Vector2 center1, float radius1, Vector2 center2, float radius2) @cname("CheckCollisionCircles");
+extern fn bool checkCollisionCircleRec(Vector2 center, float radius, Rectangle rec) @cname("CheckCollisionCircleRec");
+extern fn bool checkCollisionCircleLine(Vector2 center, float radius, Vector2 p1, Vector2 p2) @cname("CheckCollisionCircleLine");
+extern fn bool checkCollisionPointRec(Vector2 point, Rectangle rec) @cname("CheckCollisionPointRec");
+extern fn bool checkCollisionPointCircle(Vector2 point, Vector2 center, float radius) @cname("CheckCollisionPointCircle");
+extern fn bool checkCollisionPointTriangle(Vector2 point, Vector2 p1, Vector2 p2, Vector2 p3) @cname("CheckCollisionPointTriangle");
+extern fn bool checkCollisionPointLine(Vector2 point, Vector2 p1, Vector2 p2, int threshold) @cname("CheckCollisionPointLine");
+extern fn bool checkCollisionPointPoly(Vector2 point, Vector2* points, int pointCount) @cname("CheckCollisionPointPoly");
 extern fn bool checkCollisionLines(
     Vector2 startPos1,
     Vector2 endPos1,
@@ -1153,259 +679,69 @@ extern fn bool checkCollisionLines(
     Vector2 endPos2,
     Vector2* collisionPoint
 ) @cname("CheckCollisionLines");
-extern fn Rectangle getCollisionRec(
-    Rectangle rec1,
-    Rectangle rec2
-) @cname("GetCollisionRec");
+extern fn Rectangle getCollisionRec(Rectangle rec1, Rectangle rec2) @cname("GetCollisionRec");
 extern fn Image loadImage(char* fileName) @cname("LoadImage");
-extern fn Image loadImageRaw(
-    char* fileName,
-    int width,
-    int height,
-    int format,
-    int headerSize
-) @cname("LoadImageRaw");
-extern fn Image loadImageAnim(
-    char* fileName,
-    int* frames
-) @cname("LoadImageAnim");
-extern fn Image loadImageAnimFromMemory(
-    char* fileType,
-    char* fileData,
-    int dataSize,
-    int* frames
-) @cname("LoadImageAnimFromMemory");
-extern fn Image loadImageFromMemory(
-    char* fileType,
-    char* fileData,
-    int dataSize
-) @cname("LoadImageFromMemory");
-extern fn Image loadImageFromTexture(
-    Texture2D texture
-) @cname("LoadImageFromTexture");
+extern fn Image loadImageRaw(char* fileName, int width, int height, int format, int headerSize) @cname("LoadImageRaw");
+extern fn Image loadImageAnim(char* fileName, int* frames) @cname("LoadImageAnim");
+extern fn Image loadImageAnimFromMemory(char* fileType, char* fileData, int dataSize, int* frames) @cname("LoadImageAnimFromMemory");
+extern fn Image loadImageFromMemory(char* fileType, char* fileData, int dataSize) @cname("LoadImageFromMemory");
+extern fn Image loadImageFromTexture(Texture2D texture) @cname("LoadImageFromTexture");
 extern fn Image loadImageFromScreen() @cname("LoadImageFromScreen");
 extern fn bool isImageValid(Image image) @cname("IsImageValid");
 extern fn void unloadImage(Image image) @cname("UnloadImage");
 extern fn bool exportImage(Image image, char* fileName) @cname("ExportImage");
-extern fn bool exportImageAsCode(
-    Image image,
-    char* fileName
-) @cname("ExportImageAsCode");
-extern fn Image genImageColor(
-    int width,
-    int height,
-    Color color
-) @cname("GenImageColor");
-extern fn Image genImageGradientLinear(
-    int width,
-    int height,
-    int direction,
-    Color start,
-    Color end
-) @cname("GenImageGradientLinear");
-extern fn Image genImageGradientRadial(
-    int width,
-    int height,
-    float density,
-    Color inner,
-    Color outer
-) @cname("GenImageGradientRadial");
-extern fn Image genImageGradientSquare(
-    int width,
-    int height,
-    float density,
-    Color inner,
-    Color outer
-) @cname("GenImageGradientSquare");
-extern fn Image genImageChecked(
-    int width,
-    int height,
-    int checksX,
-    int checksY,
-    Color col1,
-    Color col2
-) @cname("GenImageChecked");
-extern fn Image genImageWhiteNoise(
-    int width,
-    int height,
-    float factor
-) @cname("GenImageWhiteNoise");
-extern fn Image genImagePerlinNoise(
-    int width,
-    int height,
-    int offsetX,
-    int offsetY,
-    float scale
-) @cname("GenImagePerlinNoise");
-extern fn Image genImageCellular(
-    int width,
-    int height,
-    int tileSize
-) @cname("GenImageCellular");
-extern fn Image genImageText(
-    int width,
-    int height,
-    char* text
-) @cname("GenImageText");
+extern fn bool exportImageAsCode(Image image, char* fileName) @cname("ExportImageAsCode");
+extern fn Image genImageColor(int width, int height, Color color) @cname("GenImageColor");
+extern fn Image genImageGradientLinear(int width, int height, int direction, Color start, Color end) @cname("GenImageGradientLinear");
+extern fn Image genImageGradientRadial(int width, int height, float density, Color inner, Color outer) @cname("GenImageGradientRadial");
+extern fn Image genImageGradientSquare(int width, int height, float density, Color inner, Color outer) @cname("GenImageGradientSquare");
+extern fn Image genImageChecked(int width, int height, int checksX, int checksY, Color col1, Color col2) @cname("GenImageChecked");
+extern fn Image genImageWhiteNoise(int width, int height, float factor) @cname("GenImageWhiteNoise");
+extern fn Image genImagePerlinNoise(int width, int height, int offsetX, int offsetY, float scale) @cname("GenImagePerlinNoise");
+extern fn Image genImageCellular(int width, int height, int tileSize) @cname("GenImageCellular");
+extern fn Image genImageText(int width, int height, char* text) @cname("GenImageText");
 extern fn Image imageCopy(Image image) @cname("ImageCopy");
-extern fn Image imageFromImage(
-    Image image,
-    Rectangle rec
-) @cname("ImageFromImage");
-extern fn Image imageFromChannel(
-    Image image,
-    int selectedChannel
-) @cname("ImageFromChannel");
-extern fn Image imageText(
-    char* text,
-    int fontSize,
-    Color color
-) @cname("ImageText");
-extern fn Image imageTextEx(
-    Font font,
-    char* text,
-    float fontSize,
-    float spacing,
-    Color tint
-) @cname("ImageTextEx");
+extern fn Image imageFromImage(Image image, Rectangle rec) @cname("ImageFromImage");
+extern fn Image imageFromChannel(Image image, int selectedChannel) @cname("ImageFromChannel");
+extern fn Image imageText(char* text, int fontSize, Color color) @cname("ImageText");
+extern fn Image imageTextEx(Font font, char* text, float fontSize, float spacing, Color tint) @cname("ImageTextEx");
 extern fn void imageFormat(Image* image, int newFormat) @cname("ImageFormat");
 extern fn void imageToPOT(Image* image, Color fill) @cname("ImageToPOT");
 extern fn void imageCrop(Image* image, Rectangle crop) @cname("ImageCrop");
-extern fn void imageAlphaCrop(
-    Image* image,
-    float threshold
-) @cname("ImageAlphaCrop");
-extern fn void imageAlphaClear(
-    Image* image,
-    Color color,
-    float threshold
-) @cname("ImageAlphaClear");
-extern fn void imageAlphaMask(
-    Image* image,
-    Image alphaMask
-) @cname("ImageAlphaMask");
-extern fn void imageAlphaPremultiply(
-    Image* image
-) @cname("ImageAlphaPremultiply");
-extern fn void imageBlurGaussian(
-    Image* image,
-    int blurSize
-) @cname("ImageBlurGaussian");
-extern fn void imageKernelConvolution(
-    Image* image,
-    float* kernel,
-    int kernelSize
-) @cname("ImageKernelConvolution");
-extern fn void imageResize(
-    Image* image,
-    int newWidth,
-    int newHeight
-) @cname("ImageResize");
-extern fn void imageResizeNN(
-    Image* image,
-    int newWidth,
-    int newHeight
-) @cname("ImageResizeNN");
-extern fn void imageResizeCanvas(
-    Image* image,
-    int newWidth,
-    int newHeight,
-    int offsetX,
-    int offsetY,
-    Color fill
-) @cname("ImageResizeCanvas");
+extern fn void imageAlphaCrop(Image* image, float threshold) @cname("ImageAlphaCrop");
+extern fn void imageAlphaClear(Image* image, Color color, float threshold) @cname("ImageAlphaClear");
+extern fn void imageAlphaMask(Image* image, Image alphaMask) @cname("ImageAlphaMask");
+extern fn void imageAlphaPremultiply(Image* image) @cname("ImageAlphaPremultiply");
+extern fn void imageBlurGaussian(Image* image, int blurSize) @cname("ImageBlurGaussian");
+extern fn void imageKernelConvolution(Image* image, float* kernel, int kernelSize) @cname("ImageKernelConvolution");
+extern fn void imageResize(Image* image, int newWidth, int newHeight) @cname("ImageResize");
+extern fn void imageResizeNN(Image* image, int newWidth, int newHeight) @cname("ImageResizeNN");
+extern fn void imageResizeCanvas(Image* image, int newWidth, int newHeight, int offsetX, int offsetY, Color fill) @cname("ImageResizeCanvas");
 extern fn void imageMipmaps(Image* image) @cname("ImageMipmaps");
-extern fn void imageDither(
-    Image* image,
-    int rBpp,
-    int gBpp,
-    int bBpp,
-    int aBpp
-) @cname("ImageDither");
+extern fn void imageDither(Image* image, int rBpp, int gBpp, int bBpp, int aBpp) @cname("ImageDither");
 extern fn void imageFlipVertical(Image* image) @cname("ImageFlipVertical");
 extern fn void imageFlipHorizontal(Image* image) @cname("ImageFlipHorizontal");
 extern fn void imageRotate(Image* image, int degrees) @cname("ImageRotate");
 extern fn void imageRotateCW(Image* image) @cname("ImageRotateCW");
 extern fn void imageRotateCCW(Image* image) @cname("ImageRotateCCW");
-extern fn void imageColorTint(
-    Image* image,
-    Color color
-) @cname("ImageColorTint");
+extern fn void imageColorTint(Image* image, Color color) @cname("ImageColorTint");
 extern fn void imageColorInvert(Image* image) @cname("ImageColorInvert");
 extern fn void imageColorGrayscale(Image* image) @cname("ImageColorGrayscale");
-extern fn void imageColorContrast(
-    Image* image,
-    int contrast
-) @cname("ImageColorContrast");
-extern fn void imageColorBrightness(
-    Image* image,
-    int brightness
-) @cname("ImageColorBrightness");
-extern fn void imageColorReplace(
-    Image* image,
-    Color color,
-    Color replace
-) @cname("ImageColorReplace");
+extern fn void imageColorContrast(Image* image, int contrast) @cname("ImageColorContrast");
+extern fn void imageColorBrightness(Image* image, int brightness) @cname("ImageColorBrightness");
+extern fn void imageColorReplace(Image* image, Color color, Color replace) @cname("ImageColorReplace");
 extern fn void unloadImageColors(Color* colors) @cname("UnloadImageColors");
 extern fn void unloadImagePalette(Color* colors) @cname("UnloadImagePalette");
-extern fn Rectangle getImageAlphaBorder(
-    Image image,
-    float threshold
-) @cname("GetImageAlphaBorder");
-extern fn Color getImageColor(
-    Image image,
-    int x,
-    int y
-) @cname("GetImageColor");
-extern fn void imageClearBackground(
-    Image* dst,
-    Color color
-) @cname("ImageClearBackground");
-extern fn void imageDrawPixel(
-    Image* dst,
-    int posX,
-    int posY,
-    Color color
-) @cname("ImageDrawPixel");
-extern fn void imageDrawPixelV(
-    Image* dst,
-    Vector2 position,
-    Color color
-) @cname("ImageDrawPixelV");
-extern fn void imageDrawLine(
-    Image* dst,
-    int startPosX,
-    int startPosY,
-    int endPosX,
-    int endPosY,
-    Color color
-) @cname("ImageDrawLine");
-extern fn void imageDrawLineV(
-    Image* dst,
-    Vector2 start,
-    Vector2 end,
-    Color color
-) @cname("ImageDrawLineV");
-extern fn void imageDrawLineEx(
-    Image* dst,
-    Vector2 start,
-    Vector2 end,
-    int thick,
-    Color color
-) @cname("ImageDrawLineEx");
-extern fn void imageDrawLineStrip(
-    Image* dst,
-    Vector2* points,
-    int pointCount,
-    Color color
-) @cname("ImageDrawLineStrip");
-extern fn void imageDrawTriangle(
-    Image* dst,
-    Vector2 v1,
-    Vector2 v2,
-    Vector2 v3,
-    Color color
-) @cname("ImageDrawTriangle");
+extern fn Rectangle getImageAlphaBorder(Image image, float threshold) @cname("GetImageAlphaBorder");
+extern fn Color getImageColor(Image image, int x, int y) @cname("GetImageColor");
+extern fn void imageClearBackground(Image* dst, Color color) @cname("ImageClearBackground");
+extern fn void imageDrawPixel(Image* dst, int posX, int posY, Color color) @cname("ImageDrawPixel");
+extern fn void imageDrawPixelV(Image* dst, Vector2 position, Color color) @cname("ImageDrawPixelV");
+extern fn void imageDrawLine(Image* dst, int startPosX, int startPosY, int endPosX, int endPosY, Color color) @cname("ImageDrawLine");
+extern fn void imageDrawLineV(Image* dst, Vector2 start, Vector2 end, Color color) @cname("ImageDrawLineV");
+extern fn void imageDrawLineEx(Image* dst, Vector2 start, Vector2 end, int thick, Color color) @cname("ImageDrawLineEx");
+extern fn void imageDrawLineStrip(Image* dst, Vector2* points, int pointCount, Color color) @cname("ImageDrawLineStrip");
+extern fn void imageDrawTriangle(Image* dst, Vector2 v1, Vector2 v2, Vector2 v3, Color color) @cname("ImageDrawTriangle");
 extern fn void imageDrawTriangleGradient(
     Image* dst,
     Vector2 v1,
@@ -1415,65 +751,15 @@ extern fn void imageDrawTriangleGradient(
     Color c2,
     Color c3
 ) @cname("ImageDrawTriangleGradient");
-extern fn void imageDrawTriangleLines(
-    Image* dst,
-    Vector2 v1,
-    Vector2 v2,
-    Vector2 v3,
-    Color color
-) @cname("ImageDrawTriangleLines");
-extern fn void imageDrawTriangleFan(
-    Image* dst,
-    Vector2* points,
-    int pointCount,
-    Color color
-) @cname("ImageDrawTriangleFan");
-extern fn void imageDrawTriangleStrip(
-    Image* dst,
-    Vector2* points,
-    int pointCount,
-    Color color
-) @cname("ImageDrawTriangleStrip");
-extern fn void imageDrawRectangle(
-    Image* dst,
-    int posX,
-    int posY,
-    int width,
-    int height,
-    Color color
-) @cname("ImageDrawRectangle");
-extern fn void imageDrawRectangleV(
-    Image* dst,
-    Vector2 position,
-    Vector2 size,
-    Color color
-) @cname("ImageDrawRectangleV");
-extern fn void imageDrawRectangleRec(
-    Image* dst,
-    Rectangle rec,
-    Color color
-) @cname("ImageDrawRectangleRec");
-extern fn void imageDrawRectanglePro(
-    Image* dst,
-    Rectangle rec,
-    Vector2 origin,
-    float rotation,
-    Color color
-) @cname("ImageDrawRectanglePro");
-extern fn void imageDrawRectangleLines(
-    Image* dst,
-    int posX,
-    int posY,
-    int width,
-    int height,
-    Color color
-) @cname("ImageDrawRectangleLines");
-extern fn void imageDrawRectangleLinesEx(
-    Image* dst,
-    Rectangle rec,
-    int thick,
-    Color color
-) @cname("ImageDrawRectangleLinesEx");
+extern fn void imageDrawTriangleLines(Image* dst, Vector2 v1, Vector2 v2, Vector2 v3, Color color) @cname("ImageDrawTriangleLines");
+extern fn void imageDrawTriangleFan(Image* dst, Vector2* points, int pointCount, Color color) @cname("ImageDrawTriangleFan");
+extern fn void imageDrawTriangleStrip(Image* dst, Vector2* points, int pointCount, Color color) @cname("ImageDrawTriangleStrip");
+extern fn void imageDrawRectangle(Image* dst, int posX, int posY, int width, int height, Color color) @cname("ImageDrawRectangle");
+extern fn void imageDrawRectangleV(Image* dst, Vector2 position, Vector2 size, Color color) @cname("ImageDrawRectangleV");
+extern fn void imageDrawRectangleRec(Image* dst, Rectangle rec, Color color) @cname("ImageDrawRectangleRec");
+extern fn void imageDrawRectanglePro(Image* dst, Rectangle rec, Vector2 origin, float rotation, Color color) @cname("ImageDrawRectanglePro");
+extern fn void imageDrawRectangleLines(Image* dst, int posX, int posY, int width, int height, Color color) @cname("ImageDrawRectangleLines");
+extern fn void imageDrawRectangleLinesEx(Image* dst, Rectangle rec, int thick, Color color) @cname("ImageDrawRectangleLinesEx");
 extern fn void imageDrawRectangleGradientEx(
     Image* dst,
     Rectangle rec,
@@ -1482,61 +768,14 @@ extern fn void imageDrawRectangleGradientEx(
     Color col3,
     Color col4
 ) @cname("ImageDrawRectangleGradientEx");
-extern fn void imageDrawCircle(
-    Image* dst,
-    int centerX,
-    int centerY,
-    int radius,
-    Color color
-) @cname("ImageDrawCircle");
-extern fn void imageDrawCircleV(
-    Image* dst,
-    Vector2 center,
-    int radius,
-    Color color
-) @cname("ImageDrawCircleV");
-extern fn void imageDrawCircleLines(
-    Image* dst,
-    int centerX,
-    int centerY,
-    int radius,
-    Color color
-) @cname("ImageDrawCircleLines");
-extern fn void imageDrawCircleLinesV(
-    Image* dst,
-    Vector2 center,
-    int radius,
-    Color color
-) @cname("ImageDrawCircleLinesV");
-extern fn void imageDrawCircleGradient(
-    Image* dst,
-    Vector2 center,
-    float radius,
-    Color inner,
-    Color outer
-) @cname("ImageDrawCircleGradient");
-extern fn void imageDrawImage(
-    Image* dst,
-    Image src,
-    int posX,
-    int posY,
-    Color tint
-) @cname("ImageDrawImage");
-extern fn void imageDrawImageEx(
-    Image* dst,
-    Image src,
-    Vector2 position,
-    float rotation,
-    float scale,
-    Color tint
-) @cname("ImageDrawImageEx");
-extern fn void imageDrawImageRec(
-    Image* dst,
-    Image src,
-    Rectangle srcRec,
-    Vector2 position,
-    Color tint
-) @cname("ImageDrawImageRec");
+extern fn void imageDrawCircle(Image* dst, int centerX, int centerY, int radius, Color color) @cname("ImageDrawCircle");
+extern fn void imageDrawCircleV(Image* dst, Vector2 center, int radius, Color color) @cname("ImageDrawCircleV");
+extern fn void imageDrawCircleLines(Image* dst, int centerX, int centerY, int radius, Color color) @cname("ImageDrawCircleLines");
+extern fn void imageDrawCircleLinesV(Image* dst, Vector2 center, int radius, Color color) @cname("ImageDrawCircleLinesV");
+extern fn void imageDrawCircleGradient(Image* dst, Vector2 center, float radius, Color inner, Color outer) @cname("ImageDrawCircleGradient");
+extern fn void imageDrawImage(Image* dst, Image src, int posX, int posY, Color tint) @cname("ImageDrawImage");
+extern fn void imageDrawImageEx(Image* dst, Image src, Vector2 position, float rotation, float scale, Color tint) @cname("ImageDrawImageEx");
+extern fn void imageDrawImageRec(Image* dst, Image src, Rectangle srcRec, Vector2 position, Color tint) @cname("ImageDrawImageRec");
 extern fn void imageDrawImagePro(
     Image* dst,
     Image src,
@@ -1546,14 +785,7 @@ extern fn void imageDrawImagePro(
     float rotation,
     Color tint
 ) @cname("ImageDrawImagePro");
-extern fn void imageDrawText(
-    Image* dst,
-    char* text,
-    int posX,
-    int posY,
-    int fontSize,
-    Color color
-) @cname("ImageDrawText");
+extern fn void imageDrawText(Image* dst, char* text, int posX, int posY, int fontSize, Color color) @cname("ImageDrawText");
 extern fn void imageDrawTextEx(
     Image* dst,
     Font font,
@@ -1575,74 +807,23 @@ extern fn void imageDrawTextPro(
     Color tint
 ) @cname("ImageDrawTextPro");
 extern fn Texture2D loadTexture(char* fileName) @cname("LoadTexture");
-extern fn Texture2D loadTextureFromImage(
-    Image image
-) @cname("LoadTextureFromImage");
-extern fn TextureCubemap loadTextureCubemap(
-    Image image,
-    int layout
-) @cname("LoadTextureCubemap");
-extern fn RenderTexture2D loadRenderTexture(
-    int width,
-    int height
-) @cname("LoadRenderTexture");
-extern fn RenderTexture2D loadRenderTextureEx(
-    int width,
-    int height,
-    int format
-) @cname("LoadRenderTextureEx");
+extern fn Texture2D loadTextureFromImage(Image image) @cname("LoadTextureFromImage");
+extern fn TextureCubemap loadTextureCubemap(Image image, int layout) @cname("LoadTextureCubemap");
+extern fn RenderTexture2D loadRenderTexture(int width, int height) @cname("LoadRenderTexture");
+extern fn RenderTexture2D loadRenderTextureEx(int width, int height, int format) @cname("LoadRenderTextureEx");
 extern fn bool isTextureValid(Texture2D texture) @cname("IsTextureValid");
 extern fn void unloadTexture(Texture2D texture) @cname("UnloadTexture");
-extern fn bool isRenderTextureValid(
-    RenderTexture2D target
-) @cname("IsRenderTextureValid");
-extern fn void unloadRenderTexture(
-    RenderTexture2D target
-) @cname("UnloadRenderTexture");
-extern fn void updateTexture(
-    Texture2D texture,
-    void* pixels
-) @cname("UpdateTexture");
-extern fn void updateTextureRec(
-    Texture2D texture,
-    Rectangle rec,
-    void* pixels
-) @cname("UpdateTextureRec");
-extern fn void genTextureMipmaps(
-    Texture2D* texture
-) @cname("GenTextureMipmaps");
-extern fn void setTextureFilter(
-    Texture2D texture,
-    int filter
-) @cname("SetTextureFilter");
-extern fn void setTextureWrap(
-    Texture2D texture,
-    int wrap
-) @cname("SetTextureWrap");
-extern fn void drawTexture(
-    Texture2D texture,
-    int posX,
-    int posY,
-    Color tint
-) @cname("DrawTexture");
-extern fn void drawTextureV(
-    Texture2D texture,
-    Vector2 position,
-    Color tint
-) @cname("DrawTextureV");
-extern fn void drawTextureEx(
-    Texture2D texture,
-    Vector2 position,
-    float rotation,
-    float scale,
-    Color tint
-) @cname("DrawTextureEx");
-extern fn void drawTextureRec(
-    Texture2D texture,
-    Rectangle rec,
-    Vector2 position,
-    Color tint
-) @cname("DrawTextureRec");
+extern fn bool isRenderTextureValid(RenderTexture2D target) @cname("IsRenderTextureValid");
+extern fn void unloadRenderTexture(RenderTexture2D target) @cname("UnloadRenderTexture");
+extern fn void updateTexture(Texture2D texture, void* pixels) @cname("UpdateTexture");
+extern fn void updateTextureRec(Texture2D texture, Rectangle rec, void* pixels) @cname("UpdateTextureRec");
+extern fn void genTextureMipmaps(Texture2D* texture) @cname("GenTextureMipmaps");
+extern fn void setTextureFilter(Texture2D texture, int filter) @cname("SetTextureFilter");
+extern fn void setTextureWrap(Texture2D texture, int wrap) @cname("SetTextureWrap");
+extern fn void drawTexture(Texture2D texture, int posX, int posY, Color tint) @cname("DrawTexture");
+extern fn void drawTextureV(Texture2D texture, Vector2 position, Color tint) @cname("DrawTextureV");
+extern fn void drawTextureEx(Texture2D texture, Vector2 position, float rotation, float scale, Color tint) @cname("DrawTextureEx");
+extern fn void drawTextureRec(Texture2D texture, Rectangle rec, Vector2 position, Color tint) @cname("DrawTextureRec");
 extern fn void drawTexturePro(
     Texture2D texture,
     Rectangle srcrec,
@@ -1663,60 +844,23 @@ extern fn bool colorIsEqual(Color col1, Color col2) @cname("ColorIsEqual");
 extern fn Color fade(Color color, float alpha) @cname("Fade");
 extern fn int colorToInt(Color color) @cname("ColorToInt");
 extern fn Vector4 colorNormalize(Color color) @cname("ColorNormalize");
-extern fn Color colorFromNormalized(
-    Vector4 normalized
-) @cname("ColorFromNormalized");
+extern fn Color colorFromNormalized(Vector4 normalized) @cname("ColorFromNormalized");
 extern fn Vector3 colorToHSV(Color color) @cname("ColorToHSV");
-extern fn Color colorFromHSV(
-    float hue,
-    float saturation,
-    float value
-) @cname("ColorFromHSV");
+extern fn Color colorFromHSV(float hue, float saturation, float value) @cname("ColorFromHSV");
 extern fn Color colorTint(Color color, Color tint) @cname("ColorTint");
-extern fn Color colorBrightness(
-    Color color,
-    float factor
-) @cname("ColorBrightness");
-extern fn Color colorContrast(
-    Color color,
-    float contrast
-) @cname("ColorContrast");
+extern fn Color colorBrightness(Color color, float factor) @cname("ColorBrightness");
+extern fn Color colorContrast(Color color, float contrast) @cname("ColorContrast");
 extern fn Color colorAlpha(Color color, float alpha) @cname("ColorAlpha");
-extern fn Color colorAlphaBlend(
-    Color dst,
-    Color src,
-    Color tint
-) @cname("ColorAlphaBlend");
-extern fn Color colorLerp(
-    Color color1,
-    Color color2,
-    float factor
-) @cname("ColorLerp");
+extern fn Color colorAlphaBlend(Color dst, Color src, Color tint) @cname("ColorAlphaBlend");
+extern fn Color colorLerp(Color color1, Color color2, float factor) @cname("ColorLerp");
 extern fn Color getColor(uint hexValue) @cname("GetColor");
 extern fn Color getPixelColor(void* srcPtr, int format) @cname("GetPixelColor");
-extern fn void setPixelColor(
-    void* dstPtr,
-    Color color,
-    int format
-) @cname("SetPixelColor");
-extern fn int getPixelDataSize(
-    int width,
-    int height,
-    int format
-) @cname("GetPixelDataSize");
+extern fn void setPixelColor(void* dstPtr, Color color, int format) @cname("SetPixelColor");
+extern fn int getPixelDataSize(int width, int height, int format) @cname("GetPixelDataSize");
 extern fn Font getFontDefault() @cname("GetFontDefault");
 extern fn Font loadFont(char* fileName) @cname("LoadFont");
-extern fn Font loadFontEx(
-    char* fileName,
-    int fontSize,
-    int* codepoints,
-    int codepointCount
-) @cname("LoadFontEx");
-extern fn Font loadFontFromImage(
-    Image image,
-    Color key,
-    int firstChar
-) @cname("LoadFontFromImage");
+extern fn Font loadFontEx(char* fileName, int fontSize, int* codepoints, int codepointCount) @cname("LoadFontEx");
+extern fn Font loadFontFromImage(Image image, Color key, int firstChar) @cname("LoadFontFromImage");
 extern fn Font loadFontFromMemory(
     char* fileType,
     char* fileData,
@@ -1734,31 +878,12 @@ extern fn Image genImageFontAtlas(
     int padding,
     int packMethod
 ) @cname("GenImageFontAtlas");
-extern fn void unloadFontData(
-    GlyphInfo* glyphs,
-    int glyphCount
-) @cname("UnloadFontData");
+extern fn void unloadFontData(GlyphInfo* glyphs, int glyphCount) @cname("UnloadFontData");
 extern fn void unloadFont(Font font) @cname("UnloadFont");
-extern fn bool exportFontAsCode(
-    Font font,
-    char* fileName
-) @cname("ExportFontAsCode");
+extern fn bool exportFontAsCode(Font font, char* fileName) @cname("ExportFontAsCode");
 extern fn void drawFPS(int posX, int posY) @cname("DrawFPS");
-extern fn void drawText(
-    char* text,
-    int posX,
-    int posY,
-    int fontSize,
-    Color color
-) @cname("DrawText");
-extern fn void drawTextEx(
-    Font font,
-    char* text,
-    Vector2 position,
-    float fontSize,
-    float spacing,
-    Color tint
-) @cname("DrawTextEx");
+extern fn void drawText(char* text, int posX, int posY, int fontSize, Color color) @cname("DrawText");
+extern fn void drawTextEx(Font font, char* text, Vector2 position, float fontSize, float spacing, Color tint) @cname("DrawTextEx");
 extern fn void drawTextPro(
     Font font,
     char* text,
@@ -1769,13 +894,7 @@ extern fn void drawTextPro(
     float spacing,
     Color tint
 ) @cname("DrawTextPro");
-extern fn void drawTextCodepoint(
-    Font font,
-    int codepoint,
-    Vector2 position,
-    float fontSize,
-    Color tint
-) @cname("DrawTextCodepoint");
+extern fn void drawTextCodepoint(Font font, int codepoint, Vector2 position, float fontSize, Color tint) @cname("DrawTextCodepoint");
 extern fn void drawTextCodepoints(
     Font font,
     int* codepoints,
@@ -1787,141 +906,39 @@ extern fn void drawTextCodepoints(
 ) @cname("DrawTextCodepoints");
 extern fn void setTextLineSpacing(int spacing) @cname("SetTextLineSpacing");
 extern fn int measureText(char* text, int fontSize) @cname("MeasureText");
-extern fn Vector2 measureTextEx(
-    Font font,
-    char* text,
-    float fontSize,
-    float spacing
-) @cname("MeasureTextEx");
-extern fn Vector2 measureTextCodepoints(
-    Font font,
-    int* codepoints,
-    int length,
-    float fontSize,
-    float spacing
-) @cname("MeasureTextCodepoints");
+extern fn Vector2 measureTextEx(Font font, char* text, float fontSize, float spacing) @cname("MeasureTextEx");
+extern fn Vector2 measureTextCodepoints(Font font, int* codepoints, int length, float fontSize, float spacing) @cname("MeasureTextCodepoints");
 extern fn int getGlyphIndex(Font font, int codepoint) @cname("GetGlyphIndex");
-extern fn GlyphInfo getGlyphInfo(
-    Font font,
-    int codepoint
-) @cname("GetGlyphInfo");
-extern fn Rectangle getGlyphAtlasRec(
-    Font font,
-    int codepoint
-) @cname("GetGlyphAtlasRec");
+extern fn GlyphInfo getGlyphInfo(Font font, int codepoint) @cname("GetGlyphInfo");
+extern fn Rectangle getGlyphAtlasRec(Font font, int codepoint) @cname("GetGlyphAtlasRec");
 extern fn void unloadUTF8(char* text) @cname("UnloadUTF8");
 extern fn void unloadCodepoints(int* codepoints) @cname("UnloadCodepoints");
 extern fn int getCodepointCount(char* text) @cname("GetCodepointCount");
-extern fn int getCodepoint(
-    char* text,
-    int* codepointSize
-) @cname("GetCodepoint");
-extern fn int getCodepointNext(
-    char* text,
-    int* codepointSize
-) @cname("GetCodepointNext");
-extern fn int getCodepointPrevious(
-    char* text,
-    int* codepointSize
-) @cname("GetCodepointPrevious");
-extern fn void unloadTextLines(
-    char** text,
-    int lineCount
-) @cname("UnloadTextLines");
+extern fn int getCodepoint(char* text, int* codepointSize) @cname("GetCodepoint");
+extern fn int getCodepointNext(char* text, int* codepointSize) @cname("GetCodepointNext");
+extern fn int getCodepointPrevious(char* text, int* codepointSize) @cname("GetCodepointPrevious");
+extern fn void unloadTextLines(char** text, int lineCount) @cname("UnloadTextLines");
 extern fn int textCopy(char* dst, char* src) @cname("TextCopy");
 extern fn bool textIsEqual(char* text1, char* text2) @cname("TextIsEqual");
 extern fn uint textLength(char* text) @cname("TextLength");
-extern fn void textAppend(
-    char* text,
-    char* append,
-    int* position
-) @cname("TextAppend");
+extern fn void textAppend(char* text, char* append, int* position) @cname("TextAppend");
 extern fn int textFindIndex(char* text, char* search) @cname("TextFindIndex");
 extern fn int textToInteger(char* text) @cname("TextToInteger");
 extern fn float textToFloat(char* text) @cname("TextToFloat");
-extern fn void drawLine3D(
-    Vector3 startPos,
-    Vector3 endPos,
-    Color color
-) @cname("DrawLine3D");
+extern fn void drawLine3D(Vector3 startPos, Vector3 endPos, Color color) @cname("DrawLine3D");
 extern fn void drawPoint3D(Vector3 position, Color color) @cname("DrawPoint3D");
-extern fn void drawCircle3D(
-    Vector3 center,
-    float radius,
-    Vector3 rotationAxis,
-    float rotationAngle,
-    Color color
-) @cname("DrawCircle3D");
-extern fn void drawTriangle3D(
-    Vector3 v1,
-    Vector3 v2,
-    Vector3 v3,
-    Color color
-) @cname("DrawTriangle3D");
-extern fn void drawTriangleStrip3D(
-    Vector3* points,
-    int pointCount,
-    Color color
-) @cname("DrawTriangleStrip3D");
-extern fn void drawCube(
-    Vector3 position,
-    float width,
-    float height,
-    float length,
-    Color color
-) @cname("DrawCube");
-extern fn void drawCubeV(
-    Vector3 position,
-    Vector3 size,
-    Color color
-) @cname("DrawCubeV");
-extern fn void drawCubeWires(
-    Vector3 position,
-    float width,
-    float height,
-    float length,
-    Color color
-) @cname("DrawCubeWires");
-extern fn void drawCubeWiresV(
-    Vector3 position,
-    Vector3 size,
-    Color color
-) @cname("DrawCubeWiresV");
-extern fn void drawSphere(
-    Vector3 centerPos,
-    float radius,
-    Color color
-) @cname("DrawSphere");
-extern fn void drawSphereEx(
-    Vector3 centerPos,
-    float radius,
-    int rings,
-    int slices,
-    Color color
-) @cname("DrawSphereEx");
-extern fn void drawSphereWires(
-    Vector3 centerPos,
-    float radius,
-    int rings,
-    int slices,
-    Color color
-) @cname("DrawSphereWires");
-extern fn void drawCylinder(
-    Vector3 position,
-    float radiusTop,
-    float radiusBottom,
-    float height,
-    int sides,
-    Color color
-) @cname("DrawCylinder");
-extern fn void drawCylinderEx(
-    Vector3 startPos,
-    Vector3 endPos,
-    float startRadius,
-    float endRadius,
-    int sides,
-    Color color
-) @cname("DrawCylinderEx");
+extern fn void drawCircle3D(Vector3 center, float radius, Vector3 rotationAxis, float rotationAngle, Color color) @cname("DrawCircle3D");
+extern fn void drawTriangle3D(Vector3 v1, Vector3 v2, Vector3 v3, Color color) @cname("DrawTriangle3D");
+extern fn void drawTriangleStrip3D(Vector3* points, int pointCount, Color color) @cname("DrawTriangleStrip3D");
+extern fn void drawCube(Vector3 position, float width, float height, float length, Color color) @cname("DrawCube");
+extern fn void drawCubeV(Vector3 position, Vector3 size, Color color) @cname("DrawCubeV");
+extern fn void drawCubeWires(Vector3 position, float width, float height, float length, Color color) @cname("DrawCubeWires");
+extern fn void drawCubeWiresV(Vector3 position, Vector3 size, Color color) @cname("DrawCubeWiresV");
+extern fn void drawSphere(Vector3 centerPos, float radius, Color color) @cname("DrawSphere");
+extern fn void drawSphereEx(Vector3 centerPos, float radius, int rings, int slices, Color color) @cname("DrawSphereEx");
+extern fn void drawSphereWires(Vector3 centerPos, float radius, int rings, int slices, Color color) @cname("DrawSphereWires");
+extern fn void drawCylinder(Vector3 position, float radiusTop, float radiusBottom, float height, int sides, Color color) @cname("DrawCylinder");
+extern fn void drawCylinderEx(Vector3 startPos, Vector3 endPos, float startRadius, float endRadius, int sides, Color color) @cname("DrawCylinderEx");
 extern fn void drawCylinderWires(
     Vector3 position,
     float radiusTop,
@@ -1938,56 +955,19 @@ extern fn void drawCylinderWiresEx(
     int sides,
     Color color
 ) @cname("DrawCylinderWiresEx");
-extern fn void drawCapsule(
-    Vector3 startPos,
-    Vector3 endPos,
-    float radius,
-    int rings,
-    int slices,
-    Color color
-) @cname("DrawCapsule");
-extern fn void drawCapsuleWires(
-    Vector3 startPos,
-    Vector3 endPos,
-    float radius,
-    int rings,
-    int slices,
-    Color color
-) @cname("DrawCapsuleWires");
-extern fn void drawPlane(
-    Vector3 centerPos,
-    Vector2 size,
-    Color color
-) @cname("DrawPlane");
+extern fn void drawCapsule(Vector3 startPos, Vector3 endPos, float radius, int rings, int slices, Color color) @cname("DrawCapsule");
+extern fn void drawCapsuleWires(Vector3 startPos, Vector3 endPos, float radius, int rings, int slices, Color color) @cname("DrawCapsuleWires");
+extern fn void drawPlane(Vector3 centerPos, Vector2 size, Color color) @cname("DrawPlane");
 extern fn void drawRay(Ray ray, Color color) @cname("DrawRay");
 extern fn void drawGrid(int slices, float spacing) @cname("DrawGrid");
 extern fn Model loadModel(char* fileName) @cname("LoadModel");
 extern fn Model loadModelFromMesh(Mesh mesh) @cname("LoadModelFromMesh");
 extern fn bool isModelValid(Model model) @cname("IsModelValid");
 extern fn void unloadModel(Model model) @cname("UnloadModel");
-extern fn BoundingBox getModelBoundingBox(
-    Model model
-) @cname("GetModelBoundingBox");
-extern fn void drawModel(
-    Model model,
-    Vector3 position,
-    float scale,
-    Color tint
-) @cname("DrawModel");
-extern fn void drawModelEx(
-    Model model,
-    Vector3 position,
-    Vector3 rotationAxis,
-    float rotationAngle,
-    Vector3 scale,
-    Color tint
-) @cname("DrawModelEx");
-extern fn void drawModelWires(
-    Model model,
-    Vector3 position,
-    float scale,
-    Color tint
-) @cname("DrawModelWires");
+extern fn BoundingBox getModelBoundingBox(Model model) @cname("GetModelBoundingBox");
+extern fn void drawModel(Model model, Vector3 position, float scale, Color tint) @cname("DrawModel");
+extern fn void drawModelEx(Model model, Vector3 position, Vector3 rotationAxis, float rotationAngle, Vector3 scale, Color tint) @cname("DrawModelEx");
+extern fn void drawModelWires(Model model, Vector3 position, float scale, Color tint) @cname("DrawModelWires");
 extern fn void drawModelWiresEx(
     Model model,
     Vector3 position,
@@ -1996,17 +976,8 @@ extern fn void drawModelWiresEx(
     Vector3 scale,
     Color tint
 ) @cname("DrawModelWiresEx");
-extern fn void drawBoundingBox(
-    BoundingBox box,
-    Color color
-) @cname("DrawBoundingBox");
-extern fn void drawBillboard(
-    Camera camera,
-    Texture2D texture,
-    Vector3 position,
-    float scale,
-    Color tint
-) @cname("DrawBillboard");
+extern fn void drawBoundingBox(BoundingBox box, Color color) @cname("DrawBoundingBox");
+extern fn void drawBillboard(Camera camera, Texture2D texture, Vector3 position, float scale, Color tint) @cname("DrawBillboard");
 extern fn void drawBillboardRec(
     Camera camera,
     Texture2D texture,
@@ -2027,104 +998,31 @@ extern fn void drawBillboardPro(
     Color tint
 ) @cname("DrawBillboardPro");
 extern fn void uploadMesh(Mesh* mesh, bool dynamic) @cname("UploadMesh");
-extern fn void updateMeshBuffer(
-    Mesh mesh,
-    int index,
-    void* data,
-    int dataSize,
-    int offset
-) @cname("UpdateMeshBuffer");
+extern fn void updateMeshBuffer(Mesh mesh, int index, void* data, int dataSize, int offset) @cname("UpdateMeshBuffer");
 extern fn void unloadMesh(Mesh mesh) @cname("UnloadMesh");
-extern fn void drawMesh(
-    Mesh mesh,
-    Material material,
-    Matrix transform
-) @cname("DrawMesh");
-extern fn void drawMeshInstanced(
-    Mesh mesh,
-    Material material,
-    Matrix* transforms,
-    int instances
-) @cname("DrawMeshInstanced");
-extern fn BoundingBox getMeshBoundingBox(
-    Mesh mesh
-) @cname("GetMeshBoundingBox");
+extern fn void drawMesh(Mesh mesh, Material material, Matrix transform) @cname("DrawMesh");
+extern fn void drawMeshInstanced(Mesh mesh, Material material, Matrix* transforms, int instances) @cname("DrawMeshInstanced");
+extern fn BoundingBox getMeshBoundingBox(Mesh mesh) @cname("GetMeshBoundingBox");
 extern fn void genMeshTangents(Mesh* mesh) @cname("GenMeshTangents");
 extern fn bool exportMesh(Mesh mesh, char* fileName) @cname("ExportMesh");
-extern fn bool exportMeshAsCode(
-    Mesh mesh,
-    char* fileName
-) @cname("ExportMeshAsCode");
+extern fn bool exportMeshAsCode(Mesh mesh, char* fileName) @cname("ExportMeshAsCode");
 extern fn Mesh genMeshPoly(int sides, float radius) @cname("GenMeshPoly");
-extern fn Mesh genMeshPlane(
-    float width,
-    float length,
-    int resX,
-    int resZ
-) @cname("GenMeshPlane");
-extern fn Mesh genMeshCube(
-    float width,
-    float height,
-    float length
-) @cname("GenMeshCube");
-extern fn Mesh genMeshSphere(
-    float radius,
-    int rings,
-    int slices
-) @cname("GenMeshSphere");
-extern fn Mesh genMeshHemiSphere(
-    float radius,
-    int rings,
-    int slices
-) @cname("GenMeshHemiSphere");
-extern fn Mesh genMeshCylinder(
-    float radius,
-    float height,
-    int slices
-) @cname("GenMeshCylinder");
-extern fn Mesh genMeshCone(
-    float radius,
-    float height,
-    int slices
-) @cname("GenMeshCone");
-extern fn Mesh genMeshTorus(
-    float radius,
-    float size,
-    int radSeg,
-    int sides
-) @cname("GenMeshTorus");
-extern fn Mesh genMeshKnot(
-    float radius,
-    float size,
-    int radSeg,
-    int sides
-) @cname("GenMeshKnot");
-extern fn Mesh genMeshHeightmap(
-    Image heightmap,
-    Vector3 size
-) @cname("GenMeshHeightmap");
-extern fn Mesh genMeshCubicmap(
-    Image cubicmap,
-    Vector3 cubeSize
-) @cname("GenMeshCubicmap");
+extern fn Mesh genMeshPlane(float width, float length, int resX, int resZ) @cname("GenMeshPlane");
+extern fn Mesh genMeshCube(float width, float height, float length) @cname("GenMeshCube");
+extern fn Mesh genMeshSphere(float radius, int rings, int slices) @cname("GenMeshSphere");
+extern fn Mesh genMeshHemiSphere(float radius, int rings, int slices) @cname("GenMeshHemiSphere");
+extern fn Mesh genMeshCylinder(float radius, float height, int slices) @cname("GenMeshCylinder");
+extern fn Mesh genMeshCone(float radius, float height, int slices) @cname("GenMeshCone");
+extern fn Mesh genMeshTorus(float radius, float size, int radSeg, int sides) @cname("GenMeshTorus");
+extern fn Mesh genMeshKnot(float radius, float size, int radSeg, int sides) @cname("GenMeshKnot");
+extern fn Mesh genMeshHeightmap(Image heightmap, Vector3 size) @cname("GenMeshHeightmap");
+extern fn Mesh genMeshCubicmap(Image cubicmap, Vector3 cubeSize) @cname("GenMeshCubicmap");
 extern fn Material loadMaterialDefault() @cname("LoadMaterialDefault");
 extern fn bool isMaterialValid(Material material) @cname("IsMaterialValid");
 extern fn void unloadMaterial(Material material) @cname("UnloadMaterial");
-extern fn void setMaterialTexture(
-    Material* material,
-    int mapType,
-    Texture2D texture
-) @cname("SetMaterialTexture");
-extern fn void setModelMeshMaterial(
-    Model* model,
-    int meshId,
-    int materialId
-) @cname("SetModelMeshMaterial");
-extern fn void updateModelAnimation(
-    Model model,
-    ModelAnimation anim,
-    float frame
-) @cname("UpdateModelAnimation");
+extern fn void setMaterialTexture(Material* material, int mapType, Texture2D texture) @cname("SetMaterialTexture");
+extern fn void setModelMeshMaterial(Model* model, int meshId, int materialId) @cname("SetModelMeshMaterial");
+extern fn void updateModelAnimation(Model model, ModelAnimation anim, float frame) @cname("UpdateModelAnimation");
 extern fn void updateModelAnimationEx(
     Model model,
     ModelAnimation animA,
@@ -2133,115 +1031,48 @@ extern fn void updateModelAnimationEx(
     float frameB,
     float blend
 ) @cname("UpdateModelAnimationEx");
-extern fn void unloadModelAnimations(
-    ModelAnimation* animations,
-    int animCount
-) @cname("UnloadModelAnimations");
-extern fn bool isModelAnimationValid(
-    Model model,
-    ModelAnimation anim
-) @cname("IsModelAnimationValid");
-extern fn bool checkCollisionSpheres(
-    Vector3 center1,
-    float radius1,
-    Vector3 center2,
-    float radius2
-) @cname("CheckCollisionSpheres");
-extern fn bool checkCollisionBoxes(
-    BoundingBox box1,
-    BoundingBox box2
-) @cname("CheckCollisionBoxes");
-extern fn bool checkCollisionBoxSphere(
-    BoundingBox box,
-    Vector3 center,
-    float radius
-) @cname("CheckCollisionBoxSphere");
-extern fn RayCollision getRayCollisionSphere(
-    Ray ray,
-    Vector3 center,
-    float radius
-) @cname("GetRayCollisionSphere");
-extern fn RayCollision getRayCollisionBox(
-    Ray ray,
-    BoundingBox box
-) @cname("GetRayCollisionBox");
-extern fn RayCollision getRayCollisionMesh(
-    Ray ray,
-    Mesh mesh,
-    Matrix transform
-) @cname("GetRayCollisionMesh");
-extern fn RayCollision getRayCollisionTriangle(
-    Ray ray,
-    Vector3 p1,
-    Vector3 p2,
-    Vector3 p3
-) @cname("GetRayCollisionTriangle");
-extern fn RayCollision getRayCollisionQuad(
-    Ray ray,
-    Vector3 p1,
-    Vector3 p2,
-    Vector3 p3,
-    Vector3 p4
-) @cname("GetRayCollisionQuad");
+extern fn void unloadModelAnimations(ModelAnimation* animations, int animCount) @cname("UnloadModelAnimations");
+extern fn bool isModelAnimationValid(Model model, ModelAnimation anim) @cname("IsModelAnimationValid");
+extern fn bool checkCollisionSpheres(Vector3 center1, float radius1, Vector3 center2, float radius2) @cname("CheckCollisionSpheres");
+extern fn bool checkCollisionBoxes(BoundingBox box1, BoundingBox box2) @cname("CheckCollisionBoxes");
+extern fn bool checkCollisionBoxSphere(BoundingBox box, Vector3 center, float radius) @cname("CheckCollisionBoxSphere");
+extern fn RayCollision getRayCollisionSphere(Ray ray, Vector3 center, float radius) @cname("GetRayCollisionSphere");
+extern fn RayCollision getRayCollisionBox(Ray ray, BoundingBox box) @cname("GetRayCollisionBox");
+extern fn RayCollision getRayCollisionMesh(Ray ray, Mesh mesh, Matrix transform) @cname("GetRayCollisionMesh");
+extern fn RayCollision getRayCollisionTriangle(Ray ray, Vector3 p1, Vector3 p2, Vector3 p3) @cname("GetRayCollisionTriangle");
+extern fn RayCollision getRayCollisionQuad(Ray ray, Vector3 p1, Vector3 p2, Vector3 p3, Vector3 p4) @cname("GetRayCollisionQuad");
 extern fn void initAudioDevice() @cname("InitAudioDevice");
 extern fn void closeAudioDevice() @cname("CloseAudioDevice");
 extern fn bool isAudioDeviceReady() @cname("IsAudioDeviceReady");
 extern fn void setMasterVolume(float volume) @cname("SetMasterVolume");
 extern fn float getMasterVolume() @cname("GetMasterVolume");
 extern fn Wave loadWave(char* fileName) @cname("LoadWave");
-extern fn Wave loadWaveFromMemory(
-    char* fileType,
-    char* fileData,
-    int dataSize
-) @cname("LoadWaveFromMemory");
+extern fn Wave loadWaveFromMemory(char* fileType, char* fileData, int dataSize) @cname("LoadWaveFromMemory");
 extern fn bool isWaveValid(Wave wave) @cname("IsWaveValid");
 extern fn Sound loadSound(char* fileName) @cname("LoadSound");
 extern fn Sound loadSoundFromWave(Wave wave) @cname("LoadSoundFromWave");
 extern fn Sound loadSoundAlias(Sound source) @cname("LoadSoundAlias");
 extern fn bool isSoundValid(Sound sound) @cname("IsSoundValid");
-extern fn void updateSound(
-    Sound sound,
-    void* data,
-    int frameCount
-) @cname("UpdateSound");
+extern fn void updateSound(Sound sound, void* data, int frameCount) @cname("UpdateSound");
 extern fn void unloadWave(Wave wave) @cname("UnloadWave");
 extern fn void unloadSound(Sound sound) @cname("UnloadSound");
 extern fn void unloadSoundAlias(Sound _alias) @cname("UnloadSoundAlias");
 extern fn bool exportWave(Wave wave, char* fileName) @cname("ExportWave");
-extern fn bool exportWaveAsCode(
-    Wave wave,
-    char* fileName
-) @cname("ExportWaveAsCode");
+extern fn bool exportWaveAsCode(Wave wave, char* fileName) @cname("ExportWaveAsCode");
 extern fn void playSound(Sound sound) @cname("PlaySound");
 extern fn void stopSound(Sound sound) @cname("StopSound");
 extern fn void pauseSound(Sound sound) @cname("PauseSound");
 extern fn void resumeSound(Sound sound) @cname("ResumeSound");
 extern fn bool isSoundPlaying(Sound sound) @cname("IsSoundPlaying");
-extern fn void setSoundVolume(
-    Sound sound,
-    float volume
-) @cname("SetSoundVolume");
+extern fn void setSoundVolume(Sound sound, float volume) @cname("SetSoundVolume");
 extern fn void setSoundPitch(Sound sound, float pitch) @cname("SetSoundPitch");
 extern fn void setSoundPan(Sound sound, float pan) @cname("SetSoundPan");
 extern fn Wave waveCopy(Wave wave) @cname("WaveCopy");
-extern fn void waveCrop(
-    Wave* wave,
-    int initFrame,
-    int finalFrame
-) @cname("WaveCrop");
-extern fn void waveFormat(
-    Wave* wave,
-    int sampleRate,
-    int sampleSize,
-    int channels
-) @cname("WaveFormat");
+extern fn void waveCrop(Wave* wave, int initFrame, int finalFrame) @cname("WaveCrop");
+extern fn void waveFormat(Wave* wave, int sampleRate, int sampleSize, int channels) @cname("WaveFormat");
 extern fn void unloadWaveSamples(float* samples) @cname("UnloadWaveSamples");
 extern fn Music loadMusicStream(char* fileName) @cname("LoadMusicStream");
-extern fn Music loadMusicStreamFromMemory(
-    char* fileType,
-    char* data,
-    int dataSize
-) @cname("LoadMusicStreamFromMemory");
+extern fn Music loadMusicStreamFromMemory(char* fileType, char* data, int dataSize) @cname("LoadMusicStreamFromMemory");
 extern fn bool isMusicValid(Music music) @cname("IsMusicValid");
 extern fn void unloadMusicStream(Music music) @cname("UnloadMusicStream");
 extern fn void playMusicStream(Music music) @cname("PlayMusicStream");
@@ -2250,79 +1081,31 @@ extern fn void updateMusicStream(Music music) @cname("UpdateMusicStream");
 extern fn void stopMusicStream(Music music) @cname("StopMusicStream");
 extern fn void pauseMusicStream(Music music) @cname("PauseMusicStream");
 extern fn void resumeMusicStream(Music music) @cname("ResumeMusicStream");
-extern fn void seekMusicStream(
-    Music music,
-    float position
-) @cname("SeekMusicStream");
-extern fn void setMusicVolume(
-    Music music,
-    float volume
-) @cname("SetMusicVolume");
+extern fn void seekMusicStream(Music music, float position) @cname("SeekMusicStream");
+extern fn void setMusicVolume(Music music, float volume) @cname("SetMusicVolume");
 extern fn void setMusicPitch(Music music, float pitch) @cname("SetMusicPitch");
 extern fn void setMusicPan(Music music, float pan) @cname("SetMusicPan");
 extern fn float getMusicTimeLength(Music music) @cname("GetMusicTimeLength");
 extern fn float getMusicTimePlayed(Music music) @cname("GetMusicTimePlayed");
-extern fn AudioStream loadAudioStream(
-    uint sampleRate,
-    uint sampleSize,
-    uint channels
-) @cname("LoadAudioStream");
-extern fn bool isAudioStreamValid(
-    AudioStream stream
-) @cname("IsAudioStreamValid");
-extern fn void unloadAudioStream(
-    AudioStream stream
-) @cname("UnloadAudioStream");
-extern fn void updateAudioStream(
-    AudioStream stream,
-    void* data,
-    int frameCount
-) @cname("UpdateAudioStream");
-extern fn bool isAudioStreamProcessed(
-    AudioStream stream
-) @cname("IsAudioStreamProcessed");
+extern fn AudioStream loadAudioStream(uint sampleRate, uint sampleSize, uint channels) @cname("LoadAudioStream");
+extern fn bool isAudioStreamValid(AudioStream stream) @cname("IsAudioStreamValid");
+extern fn void unloadAudioStream(AudioStream stream) @cname("UnloadAudioStream");
+extern fn void updateAudioStream(AudioStream stream, void* data, int frameCount) @cname("UpdateAudioStream");
+extern fn bool isAudioStreamProcessed(AudioStream stream) @cname("IsAudioStreamProcessed");
 extern fn void playAudioStream(AudioStream stream) @cname("PlayAudioStream");
 extern fn void pauseAudioStream(AudioStream stream) @cname("PauseAudioStream");
-extern fn void resumeAudioStream(
-    AudioStream stream
-) @cname("ResumeAudioStream");
-extern fn bool isAudioStreamPlaying(
-    AudioStream stream
-) @cname("IsAudioStreamPlaying");
+extern fn void resumeAudioStream(AudioStream stream) @cname("ResumeAudioStream");
+extern fn bool isAudioStreamPlaying(AudioStream stream) @cname("IsAudioStreamPlaying");
 extern fn void stopAudioStream(AudioStream stream) @cname("StopAudioStream");
-extern fn void setAudioStreamVolume(
-    AudioStream stream,
-    float volume
-) @cname("SetAudioStreamVolume");
-extern fn void setAudioStreamPitch(
-    AudioStream stream,
-    float pitch
-) @cname("SetAudioStreamPitch");
-extern fn void setAudioStreamPan(
-    AudioStream stream,
-    float pan
-) @cname("SetAudioStreamPan");
-extern fn void setAudioStreamBufferSizeDefault(
-    int size
-) @cname("SetAudioStreamBufferSizeDefault");
-extern fn void setAudioStreamCallback(
-    AudioStream stream,
-    AudioCallback callback
-) @cname("SetAudioStreamCallback");
-extern fn void attachAudioStreamProcessor(
-    AudioStream stream,
-    AudioCallback processor
-) @cname("AttachAudioStreamProcessor");
-extern fn void detachAudioStreamProcessor(
-    AudioStream stream,
-    AudioCallback processor
-) @cname("DetachAudioStreamProcessor");
-extern fn void attachAudioMixedProcessor(
-    AudioCallback processor
-) @cname("AttachAudioMixedProcessor");
-extern fn void detachAudioMixedProcessor(
-    AudioCallback processor
-) @cname("DetachAudioMixedProcessor");
+extern fn void setAudioStreamVolume(AudioStream stream, float volume) @cname("SetAudioStreamVolume");
+extern fn void setAudioStreamPitch(AudioStream stream, float pitch) @cname("SetAudioStreamPitch");
+extern fn void setAudioStreamPan(AudioStream stream, float pan) @cname("SetAudioStreamPan");
+extern fn void setAudioStreamBufferSizeDefault(int size) @cname("SetAudioStreamBufferSizeDefault");
+extern fn void setAudioStreamCallback(AudioStream stream, AudioCallback callback) @cname("SetAudioStreamCallback");
+extern fn void attachAudioStreamProcessor(AudioStream stream, AudioCallback processor) @cname("AttachAudioStreamProcessor");
+extern fn void detachAudioStreamProcessor(AudioStream stream, AudioCallback processor) @cname("DetachAudioStreamProcessor");
+extern fn void attachAudioMixedProcessor(AudioCallback processor) @cname("AttachAudioMixedProcessor");
+extern fn void detachAudioMixedProcessor(AudioCallback processor) @cname("DetachAudioMixedProcessor");
 
 ///
 //////////////////////////////////////////////////////////////////////////////////////////
