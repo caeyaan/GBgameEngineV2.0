@@ -19,11 +19,13 @@ Window      window;         // The program's window.
 ## Global functions
 
 ```C3
-void        init(char* name);       // initialize window and some services
+void        init(char* name);       // initialize window and services
 void        close();                // close everything initialized by `init()`
 void        draw();                 // begin drawing mode and clear background
 void        endDraw();              // end drawing and update `running`
 ```
+
+`init()` also changes the directory to the application directory.
 
 ----------
 
