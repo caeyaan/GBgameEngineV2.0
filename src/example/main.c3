@@ -49,6 +49,7 @@ fn void main()
 
     Timer bobFlipTimer;
     bobFlipTimer.start(4.8);
+    Timer dash;
 
     Camera2D camera = {
         .rotation = 0.0f,
@@ -62,12 +63,13 @@ fn void main()
 
         if (rl::isKeyPressed(rl::Key.F)) rl::toggleFullscreen();
 
-        if (rl::isKeyDown(rl::Key.SPACE))
+        if (rl::isKeyPressed(rl::Key.SPACE) && dash.isOver())
         {
-            bob.speed.x += 4.8f * //
+            bob.speed.x += 148f * //
             ((float)rl::isKeyDown(Key.D) - (float)rl::isKeyDown(Key.A));
-            bob.speed.y += 1.6f * //
+            bob.speed.y += 116f * //
             ((float)rl::isKeyDown(Key.S) - (float)rl::isKeyDown(Key.W));
+            dash.start(0.5);
         }
         bob.speed.x *= 0.79;
         bob.speed.y *= 0.79;
