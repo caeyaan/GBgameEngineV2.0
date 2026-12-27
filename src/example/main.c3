@@ -49,6 +49,7 @@ fn void main()
 
     Timer bobFlipTimer;
     bobFlipTimer.start(4.8);
+    Vector2 bobSpeed = {};
 
     Camera2D camera = {
         .rotation = 0.0f,
@@ -60,6 +61,19 @@ fn void main()
         tileLayer2.update();
 
         if (rl::isKeyPressed(rl::Key.F)) rl::toggleFullscreen();
+
+        if (rl::isKeyDown(rl::Key.SPACE))
+        {
+            bobSpeed.x += 2.4f * //
+            ((float)rl::isKeyDown(Key.D) - (float)rl::isKeyDown(Key.A));
+            bobSpeed.y += 1.6f * //
+            ((float)rl::isKeyDown(Key.S) - (float)rl::isKeyDown(Key.W));
+        }
+
+        bob.position.x += bobSpeed.x;
+        bob.position.y += bobSpeed.y;
+        bobSpeed.x *= 0.89;
+        bobSpeed.y *= 0.89;
 
         if (rl::isKeyDown(rl::Key.W)) bob.position.y -= 10;
         if (rl::isKeyDown(rl::Key.A)) bob.position.x -= 10;

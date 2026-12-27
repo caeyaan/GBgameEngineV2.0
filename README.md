@@ -80,9 +80,11 @@ Well, because it's the successor to its [Scratch](https://scratch.mit.edu/projec
 
 ----------
 
-> [!WARNING]
-> Currently the projects won't be built for Windows: i don't want to install proprietary MSVC.
-> So i'll use Tauri -> https://tauri.app/start/
-> By compiling to WASM (should be doable) and using the Tauri thing, the final app should still come out pretty small and run on Windows.
-> Actually this thing exists too: mingw-w64-clang-x86_64-c3c
-> We'll see anyways.
+
+Todo:
+- [ ] finish tiles
+- [ ] figure out multiple tilemaps and transparency
+- [ ] TextEngine with delay, images etc.
+- [ ] camera smoothnes, stop game ("impact" frames) etc.
+- [ ] build for windows with wasm and tauri, or mingw-w64-clang-x86_64-c3c
+
