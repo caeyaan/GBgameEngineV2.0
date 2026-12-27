@@ -133,7 +133,7 @@ fn void TileMap.init(TileMap* s)
         for (int y = 0; y < s.gridSize.y; y++)
         {
             // TODO: Make this read source level instead of random:
-            s.sourceMap[x][y] = random::rand_in_range(0, 12);
+            s.sourceMap[x][y] = random::rand_in_range(0, 7);
         }
     }
 }
@@ -200,8 +200,6 @@ fn void TilesSprite.updateProperties(TilesSprite* s)
         .position = gb::addVec2(s.position, s.visual.positionOffset),
     };
 }
-
-// TODO: Camera type
 
 // TODO: Draw Tiles and updating camera
 
