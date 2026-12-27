@@ -178,7 +178,7 @@ struct TilesSprite
 {
     float rotation;
     Vector2 position;
-    Vector2 speed; // not in Sprite
+    Vector2 speed;
     Hitbox hitbox;
     AnimatedSprite visual;
 }

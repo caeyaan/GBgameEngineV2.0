@@ -24,8 +24,8 @@ fn void main()
     };
     defer rl::unloadFont(dialog.font);
 
-    AnimatedSprite bob = gb::DEFAULT_ANIMATED_SPRITE;
-    bob.anim = {
+    Sprite bob = gb::DEFAULT_SPRITE;
+    bob.visual.anim = {
         .first = 1,
         .last = 4,
         .current = 0,
@@ -35,9 +35,9 @@ fn void main()
         .realFrameSize = { 16, 32 },
         .framesPerRow = 5,
     };
-    bob.scale = { 16, 16 };
-    bob.texture = rl::loadTexture("assets/Bob.png");
-    defer rl::unloadTexture(bob.texture);
+    bob.visual.scale = { 16, 16 };
+    bob.visual.texture = rl::loadTexture("assets/Bob.png");
+    defer rl::unloadTexture(bob.visual.texture);
 
 
     tileLayer2.tileset = rl::loadTexture("assets/tiles.png");
@@ -49,7 +49,6 @@ fn void main()
 
     Timer bobFlipTimer;
     bobFlipTimer.start(4.8);
-    Vector2 bobSpeed = {};
 
     Camera2D camera = {
         .rotation = 0.0f,
@@ -59,30 +58,29 @@ fn void main()
     while (gb::running)
     {
         tileLayer2.update();
+        bob.updateProperties();
 
         if (rl::isKeyPressed(rl::Key.F)) rl::toggleFullscreen();
 
         if (rl::isKeyDown(rl::Key.SPACE))
         {
-            bobSpeed.x += 2.4f * //
+            bob.speed.x += 2.4f * //
             ((float)rl::isKeyDown(Key.D) - (float)rl::isKeyDown(Key.A));
-            bobSpeed.y += 1.6f * //
+            bob.speed.y += 1.6f * //
             ((float)rl::isKeyDown(Key.S) - (float)rl::isKeyDown(Key.W));
         }
 
-        bob.position.x += bobSpeed.x;
-        bob.position.y += bobSpeed.y;
-        bobSpeed.x *= 0.89;
-        bobSpeed.y *= 0.89;
+        bob.speed.x *= 0.89;
+        bob.speed.y *= 0.89;
 
-        if (rl::isKeyDown(rl::Key.W)) bob.position.y -= 10;
-        if (rl::isKeyDown(rl::Key.A)) bob.position.x -= 10;
-        if (rl::isKeyDown(rl::Key.S)) bob.position.y += 10;
-        if (rl::isKeyDown(rl::Key.D)) bob.position.x += 10;
+        if (rl::isKeyDown(rl::Key.W)) bob.speed.y -= 2f;
+        if (rl::isKeyDown(rl::Key.A)) bob.speed.x -= 2f;
+        if (rl::isKeyDown(rl::Key.S)) bob.speed.y += 2f;
+        if (rl::isKeyDown(rl::Key.D)) bob.speed.x += 2f;
 
         if (bobFlipTimer.isOver())
         {
-            bob.flip.x *= -1;
+            bob.visual.flip.x *= -1;
             bobFlipTimer.start(0.2);
         }
 
@@ -93,11 +91,11 @@ fn void main()
                 rl::getScreenHeight() / 2f - 150f,
             };
 
-            gb::inView(camera, bob.position);
+            gb::inView(camera, bob.visual.position);
             {
                 tileLayer2.draw();
 
-                bob.draw();
+                bob.visual.draw();
             }
             gb::endView();
 

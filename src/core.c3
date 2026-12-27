@@ -18,7 +18,7 @@ struct IVector2
 
 fn Vector2 addVec2(Vector2 a, Vector2 b)
 {
-    return { a.x + b.x, b.x + b.y };
+    return { a.x + b.x, a.y + b.y };
 }
 
 
@@ -192,6 +192,7 @@ struct Sprite
 {
     float rotation;
     Vector2 position;
+    Vector2 speed;
     Hitbox hitbox;
     AnimatedSprite visual;
 }
@@ -199,16 +200,28 @@ struct Sprite
 
 fn void Sprite.updateProperties(Sprite* s)
 {
+    s.position = addVec2(s.position, s.speed);
+
     s.hitbox = {
         .rotation = s.rotation + s.hitbox.rotationOffset,
         .shape = (Rectangle){
             .x = s.position.x + s.hitbox.positionOffset.x,
             .y = s.position.y + s.hitbox.positionOffset.y,
+            .height = s.hitbox.shape.height,
+            .width = s.hitbox.shape.width,
         },
+        .positionOffset = s.hitbox.positionOffset,
     };
     s.visual = {
+        .rotationOffset = s.visual.rotationOffset,
         .rotation = s.rotation + s.visual.rotationOffset,
+        .positionOffset = s.visual.positionOffset,
         .position = addVec2(s.position, s.visual.positionOffset),
+        .tint = s.visual.tint,
+        .anim = s.visual.anim,
+        .flip = s.visual.flip,
+        .scale = s.visual.scale,
+        .texture = s.visual.texture,
     };
 }
 
@@ -351,6 +364,7 @@ const Hitbox DEFAULT_HITBOX = {
 const Sprite DEFAULT_SPRITE = {
     .rotation = 0.0f,
     .position = (Vector2){ 0, 0 },
+    .speed = (Vector2){ 0, 0 },
     .hitbox = DEFAULT_HITBOX,
     .visual = DEFAULT_ANIMATED_SPRITE,
 };
