@@ -64,14 +64,13 @@ fn void main()
 
         if (rl::isKeyDown(rl::Key.SPACE))
         {
-            bob.speed.x += 2.4f * //
+            bob.speed.x += 4.8f * //
             ((float)rl::isKeyDown(Key.D) - (float)rl::isKeyDown(Key.A));
             bob.speed.y += 1.6f * //
             ((float)rl::isKeyDown(Key.S) - (float)rl::isKeyDown(Key.W));
         }
-
-        bob.speed.x *= 0.89;
-        bob.speed.y *= 0.89;
+        bob.speed.x *= 0.79;
+        bob.speed.y *= 0.79;
 
         if (rl::isKeyDown(rl::Key.W)) bob.speed.y -= 2f;
         if (rl::isKeyDown(rl::Key.A)) bob.speed.x -= 2f;
