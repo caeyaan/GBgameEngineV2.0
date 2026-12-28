@@ -73,15 +73,10 @@ fn void Tile.updateAnim(Tile* s)
 
 fn Rectangle Tile.getFrame(Tile* s)
 {
-    int x = (int)s.anim.current % s.anim.framesPerRow
-        * (int)s.anim.realFrameSize.x;
-    int y = (int)s.anim.current / s.anim.framesPerRow
-        * (int)s.anim.realFrameSize.y;
+    int x = (int)s.anim.current % s.anim.framesPerRow * (int)s.anim.realFrameSize.x;
+    int y = (int)s.anim.current / s.anim.framesPerRow * (int)s.anim.realFrameSize.y;
 
-    return (Rectangle){
-        (float)x, (float)y, s.flip.x * s.anim.realFrameSize.x,
-        s.flip.y * s.anim.realFrameSize.y
-    };
+    return (Rectangle){ (float)x, (float)y, s.flip.x * s.anim.realFrameSize.x, s.flip.y * s.anim.realFrameSize.y };
 }
 
 fn void Tile.draw(Tile* s, Texture2D texture)

@@ -304,6 +304,7 @@ fn void init(char* name)
     rl::initAudioDevice();
 
     rl::changeDirectory(rl::getApplicationDirectory());
+    rl::changeDirectory("..");
 
     // default choices are made to avoid beginner headaches
     rl::setExitKey(rl::Key.NULL);
