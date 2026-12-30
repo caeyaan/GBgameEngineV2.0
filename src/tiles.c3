@@ -176,6 +176,7 @@ fn bool TileMap.save(TileMap* s, String filename)
     fp.read(s[0..TileMap::size])!!;
     */
     // FIXME: nothing works :/
+    return false;
 }
 
 fn void TileMap.load(TileMap* s, String filename) {}
