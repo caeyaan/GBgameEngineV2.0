@@ -115,7 +115,7 @@ struct TileMap
 {
     Vector2 gridSize;
     Tile properties; // Default tile properties
-    int[MAX_GRID_SZ.x][MAX_GRID_SZ.y] sourceMap;
+    char[MAX_GRID_SZ.x* MAX_GRID_SZ.y] source; // source
     Tile[MAX_GRID_SZ.x][MAX_GRID_SZ.y] tiles;
     Texture2D tileset;
 }
@@ -128,7 +128,7 @@ fn void TileMap.init(TileMap* s)
         for (int y = 0; y < s.gridSize.y; y++)
         {
             // TODO: Make this read source level instead of random:
-            s.sourceMap[x][y] = random::rand_in_range(0, 7);
+            s.source[x * (int)s.gridSize.y + y] = (char)random::rand_in_range(0, 7);
         }
     }
 }
@@ -147,7 +147,7 @@ fn void TileMap.update(TileMap* s)
                 y * s.properties.anim.realFrameSize.x * s.properties.scale.y,
             };
 
-            s.tiles[x][y].anim.current = s.sourceMap[x][y];
+            s.tiles[x][y].anim.current = s.source[x * (int)s.gridSize.y + y];
             //s.tiles[x][y].anim.current = x + y; // smoll tiles effect
         }
     }
