@@ -2,6 +2,7 @@ module tiles;
 import gb;
 import rl;
 import std::math::random;
+import std::io::file;
 
 // This module will be, in the future, for tiles and sprites that interact with tiles.
 // NOTE: The idea is that Tiles, TilesSprite etc should work both:
@@ -163,6 +164,21 @@ fn void TileMap.draw(TileMap* s)
         }
     }
 }
+
+
+fn bool TileMap.save(TileMap* s, String filename)
+{
+    /*
+    File fp = file::open(filename, "rb")!!;
+    defer (void)fp.close();
+
+    // Read structure from file
+    fp.read(s[0..TileMap::size])!!;
+    */
+    // FIXME: nothing works :/
+}
+
+fn void TileMap.load(TileMap* s, String filename) {}
 
 
 /* * * * * * * *
