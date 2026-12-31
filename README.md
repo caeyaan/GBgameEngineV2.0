@@ -81,9 +81,10 @@ Well, because it's the successor to its [Scratch](https://scratch.mit.edu/projec
 ----------
 
 
-Todo:
-- [ ] tiles actuall display level
-- [ ]  map/level files (`01,'G','B'`)
+*Todo*:
+- [x] tiles actually display level
+- [ ] tiles wrap with camera movement
+- [x]  tilemapmap/level files
 - [ ] figure out multiple tilemaps and transparency
 - [ ] TextEngine with delay, images etc.
 - [ ] camera smoothnes, stop game ("impact" frames) etc.

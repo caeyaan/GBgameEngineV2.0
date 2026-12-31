@@ -4,6 +4,15 @@ import rl;
 import std::math::random;
 import std::io::file;
 
+
+// You never escape libc
+typedef File = void;
+extern fn File* fopen(char* pathname, char* mode);
+extern fn int fclose(File* stream);
+extern fn usz fwrite(void* ptr, usz size, usz nmemb, File* stream);
+extern fn usz fread(void* ptr, usz size, usz nmemb, File* stream);
+
+
 // This module will be, in the future, for tiles and sprites that interact with tiles.
 // NOTE: The idea is that Tiles, TilesSprite etc should work both:
 // - With a scrolling platformer view (e.g. Super Mario)
@@ -166,20 +175,30 @@ fn void TileMap.draw(TileMap* s)
 }
 
 
+// works!
 fn bool TileMap.save(TileMap* s, String filename)
 {
-    /*
-    File fp = file::open(filename, "rb")!!;
-    defer (void)fp.close();
+    File* fp = fopen(filename, "wb");
+    defer fclose(fp);
 
-    // Read structure from file
-    fp.read(s[0..TileMap::size])!!;
-    */
-    // FIXME: nothing works :/
-    return false;
+    if (fp == null) return false;
+    fwrite(s, TileMap::size, 1, fp);
+
+    return true;
 }
 
-fn void TileMap.load(TileMap* s, String filename) {}
+// NOTE: this can be used to load most tilemap info,
+// *except* for the tilesheet texture. Load that manually
+fn bool TileMap.load(TileMap* s, String filename)
+{
+    File* fp = fopen(filename, "rb");
+    defer fclose(fp);
+
+    if (fp == null) return false;
+    fread(s, TileMap::size, 1, fp);
+
+    return true;
+}
 
 
 /* * * * * * * *
