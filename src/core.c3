@@ -176,7 +176,7 @@ struct Hitbox
     Rectangle shape; // Hitbox position is this Rectangle's x and y
 }
 
-fn bool Hitbox.isTouching(Hitbox s, Hitbox, Hitbox otherHitbox)
+fn bool Hitbox.isTouching(Hitbox s, Hitbox otherHitbox)
 {
     return rl::checkCollisionRecs(s.shape, otherHitbox.shape);
 }
